@@ -43,7 +43,7 @@ export default function Home() {
       </div>
 
       <div className="section split">
-        <img src="/images/about/interior.png" className="split-img" />
+        <img src="/images/about/interior.webp" className="split-img" />
         <div>
           <h3>Ett vardagsrum för hela kvarteret</h3>
           <p>

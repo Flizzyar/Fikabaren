@@ -1,111 +1,136 @@
-# Frontend Optimizations – Fikabaren
+# Frontendoptimeringar – Fikabaren
 
-## 1. Overview
+## 1. Översikt
 
-This document describes the frontend performance and accessibility improvements made to the Fikabaren React/Vite application.
+Detta dokument beskriver de prestanda- och tillgänglighetsförbättringar som genomförs i Fikabarens React/Vite-applikation.
 
-The purpose is to improve:
+Målet är att förbättra:
 
-- Page loading performance
-- Image loading and delivery
-- JavaScript bundle size
-- Rendering efficiency
-- Accessibility
-- Keyboard navigation
+- Sidornas laddningstid.
+- Bildladdning och bildhantering.
+- Storleken på JavaScript-filer.
+- Effektiviteten vid rendering.
+- Tillgängligheten.
+- Tangentbordsnavigeringen.
 
-## 2. Initial Analysis
+## 2. Inledande analys
 
-The initial project analysis identified the following improvement areas:
+Den inledande analysen av projektet identifierade flera områden som kunde förbättras:
 
-- Large image files and missing responsive image formats.
-- Missing image dimensions and lazy loading.
-- Static imports of all page components.
-- Unnecessary calculations during component rendering.
-- Large review data loaded by the frontend.
-- Multiple font requests.
-- Missing alt attributes on images.
-- Missing visible keyboard focus indicators.
-- Non-semantic interactive elements.
+- Stora bildfiler och avsaknad av responsiva bildformat.
+- Bilder som saknade angivna dimensioner och lazy loading.
+- Statiska importer av alla sidkomponenter.
+- Onödiga beräkningar vid rendering av komponenter.
+- Stora mängder recensionsdata som laddas av frontend.
+- Flera fontförfrågningar.
+- Bilder som saknade alt-attribut.
+- Avsaknad av synliga fokusmarkeringar för tangentbordsnavigering.
+- Interaktiva element som saknade semantisk HTML.
 
-## 3. Image Optimization
+## 3. Bildoptimering
 
-_To be completed._
+Stora JPG- och PNG-bilder konverterades till WebP för att minska filstorleken och förbättra laddningstiderna.
 
-Document:
+### Ursprungliga bilder
 
-- Original image sizes and dimensions.
-- Image formats used.
-- Optimized image formats and sizes.
-- Responsive image implementations.
-- Changes to image loading behavior.
+Den ursprungliga bildsamlingen innehöll cirka 27 MB bilder, bland annat:
 
-## 4. Lazy Loading and Image Dimensions
+- Hero-bild: 3,48 MB (3600 × 2200 pixlar).
+- Interiörbild: 2,86 MB (2400 × 1600 pixlar).
+- Produktbilder: cirka 1,5 MB styck (1600 × 1200 pixlar).
+- Personalbilder: cirka 0,77 MB styck (1000 × 1000 pixlar).
 
-_To be completed._
+### Genomförda optimeringar
 
-Document:
+Ett Node.js-skript med hjälp av Sharp skapades för att automatisera bildoptimeringen.
 
-- Which images use lazy loading.
-- Which images have explicit width and height.
-- Which images are prioritized for initial loading.
-- Any improvements to layout stability.
+Följande inställningar användes:
 
-## 5. JavaScript Bundle Optimization
+- Hero-bilden: maximal storlek 2560 × 1564 pixlar och WebP-kvalitet 95.
+- Produktbilder: maximal storlek 1920 × 1200 pixlar och WebP-kvalitet 80.
+- Personalbilder och interiörbilder: maximal storlek 1200 × 1200 pixlar och WebP-kvalitet 85.
 
-_To be completed._
+Skriptet sparar bilderna i WebP-format och behåller den ursprungliga mappstrukturen.
 
-Document:
+### Övriga ändringar
 
-- Initial bundle size.
-- Unnecessary dependencies removed, if any.
-- Changes to Vite build configuration.
-- Bundle size after optimization.
+- Bildreferenserna i projektet uppdaterades till WebP-filer.
+- Gamla JPG- och PNG-bilder togs bort efter att de nya bilderna hade kontrollerats.
+- Favicon behölls i PNG-format.
+- Optimeringsskriptet sparades i `scripts/optimize-images.js` för framtida användning.
 
-## 6. Code Splitting
+### Resultat
 
-_To be completed._
+- Bildfilernas storlek minskade avsevärt.
+- Alla bilder kontrollerades visuellt i webbläsaren.
+- Inga märkbara kvalitetsproblem upptäcktes.
+- Produktionsbygget genomfördes utan fel med `npm run build`.
 
-Document:
-
-- Which routes use lazy loading.
-- React.lazy and Suspense implementations.
-- Changes to initial JavaScript loading.
-
-## 7. Rendering and Fonts
+## 4. Lazy Loading och bilddimensioner
 
 _To be completed._
 
-Document:
+Dokumentera:
 
-- Rendering improvements.
-- Optimized calculations and memoization.
-- Font loading improvements.
-- Any unnecessary font requests removed.
+- Vilka bilder som använder lazy loading.
+- Vilka bilder som har angiven bredd och höjd.
+- Vilka bilder som prioriteras vid den första sidladdningen.
+- Eventuella förbättringar av layoutens stabilitet.
 
-## 8. Accessibility Improvements
-
-_To be completed._
-
-Document:
-
-- Semantic HTML improvements.
-- Image alt attributes.
-- Keyboard navigation.
-- Focus indicators.
-- Form labels and accessible controls.
-
-## 9. Testing and Results
+## 5. Optimering av JavaScript
 
 _To be completed._
 
-Document:
+Dokumentera:
 
-- Build results.
-- Lighthouse performance results, if measured.
-- Accessibility test results.
-- Bundle size comparisons.
-- Any remaining issues.
+- Ursprunglig storlek på JavaScript-filerna.
+- Onödiga beroenden som tagits bort, om några.
+- Ändringar i Vites byggkonfiguration.
+- JavaScript-filernas storlek efter optimering.
 
-## 10. Summary
+## 6. Koddelning (Code Splitting)
 
-_To be completed after all frontend optimization tasks have been completed._
+_To be completed._
+
+Dokumentera:
+
+- Vilka rutter som använder lazy loading.
+- Implementering av React.lazy och Suspense.
+- Förändringar i hur mycket JavaScript som laddas initialt.
+
+## 7. Rendering och typsnitt
+
+_To be completed._
+
+Dokumentera:
+
+- Förbättringar av rendering.
+- Optimerade beräkningar och memoization.
+- Förbättringar av typsnittsladdning.
+- Eventuella onödiga fontförfrågningar som tagits bort.
+
+## 8. Tillgänglighetsförbättringar
+
+_To be completed._
+
+Dokumentera:
+
+- Förbättringar av semantisk HTML.
+- Alt-attribut för bilder.
+- Tangentbordsnavigering.
+- Fokusmarkeringar.
+- Formuläretiketter och tillgängliga kontroller.
+
+## 9. Tester och resultat
+
+Dokumentera:
+
+- Resultat från produktionsbygget.
+- Lighthouse-resultat för prestanda, om sådana har mätts.
+- Resultat från tillgänglighetstester.
+- Jämförelser av filstorlekar före och efter optimering.
+- Eventuella kvarstående problem.
+
+## 10. Sammanfattning
+
+_To be completed när samtliga frontendoptimeringar har genomförts._
