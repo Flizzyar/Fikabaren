@@ -56,14 +56,54 @@ Skriptet sparar bilderna i WebP-format och behåller den ursprungliga mappstrukt
 
 - Bildreferenserna i projektet uppdaterades till WebP-filer.
 - Gamla JPG- och PNG-bilder togs bort efter att de nya bilderna hade kontrollerats.
+- Logotypen behölls i PNG-format eftersom den gav en mindre filstorlek än WebP-versionen.
 - Favicon behölls i PNG-format.
 - Optimeringsskriptet sparades i `scripts/optimize-images.js` för framtida användning.
+- Sharp installerades som ett utvecklingsberoende.
 
-### Resultat
+### Resultat – filstorlek
 
-- Bildfilernas storlek minskade avsevärt.
+Följande jämförelse gjordes mellan den gamla och den optimerade versionen:
+
+| Bildtyp       | Före optimering | Efter optimering |
+| ------------- | --------------: | ---------------: |
+| Produktbilder |      108–117 kB |         48–61 kB |
+| Hero-bild     |        2 029 kB |         1 288 kB |
+| Interiörbild  |          195 kB |           9,8 kB |
+
+Den uppmätta minskningen av filstorleken var:
+
+- Produktbilder: cirka 44–59 %.
+- Hero-bild: cirka 36,5 %.
+- Interiörbild: cirka 95 %.
+
+### Resultat – laddningstid
+
+Bildladdningen testades med Chrome DevTools Network-panel. Cache var avstängd och Service Worker förbikopplad under testerna.
+
+| Bildtyp       |    Före optimering | Efter optimering |
+| ------------- | -----------------: | ---------------: |
+| Produktbilder | cirka 964–1 130 ms |         24–61 ms |
+| Hero-bild     |             803 ms |            96 ms |
+| Interiörbild  |           1 150 ms |            53 ms |
+| Logotyp (PNG) |             884 ms |            23 ms |
+
+Mätningarna visar förbättrade laddningstider efter optimeringen.
+
+Laddningstiderna kan variera beroende på nätverk, webbläsare och serverförhållanden. Resultaten ska därför ses som mätvärden från de genomförda testerna.
+
+### Logotyp och favicon
+
+Logotypen behölls i PNG-format eftersom den optimerade WebP-versionen blev större än originalbilden i PNG-format. Originalet var cirka 19,7 kB medan WebP-versionen blev cirka 28,5 kB.
+Därför valdes PNG för logotypen för att undvika en onödig ökning av filstorleken. Övriga bilder konverterades till WebP eftersom det gav mindre filer.
+
+Faviconen behölls också i PNG-format eftersom originalfilen redan var liten (cirka 26 kB). En konvertering till WebP bedömdes därför inte ge någon betydande prestandafördel.
+
+### Slutkontroll
+
 - Alla bilder kontrollerades visuellt i webbläsaren.
 - Inga märkbara kvalitetsproblem upptäcktes.
+- Gamla bildfiler togs bort efter verifiering.
 - Produktionsbygget genomfördes utan fel med `npm run build`.
 
 ## 4. Lazy Loading och bilddimensioner
@@ -123,14 +163,23 @@ Dokumentera:
 
 ## 9. Tester och resultat
 
-Dokumentera:
+### Genomförda tester
 
-- Resultat från produktionsbygget.
-- Lighthouse-resultat för prestanda, om sådana har mätts.
-- Resultat från tillgänglighetstester.
-- Jämförelser av filstorlekar före och efter optimering.
-- Eventuella kvarstående problem.
+- Produktionsbygget kontrollerades med `npm run build` utan fel.
+- Bilderna testades visuellt i webbläsaren.
+- Bildstorlekar och laddningstider jämfördes med Chrome DevTools.
+- Cache och Service Worker förbikopplades vid nätverkstesterna.
+
+### Kvarstående tester
+
+- Lighthouse-resultat för prestanda.
+- Tillgänglighetstester.
+- Jämförelse av JavaScript-bundle före och efter optimering.
 
 ## 10. Sammanfattning
 
-_To be completed när samtliga frontendoptimeringar har genomförts._
+Bildoptimeringen har genomförts med hjälp av Sharp och WebP-formatet.
+
+Resultatet blev mindre bildfiler och betydligt kortare uppmätta laddningstider. Alla bilder kontrollerades visuellt och produktionsbygget genomfördes utan fel.
+
+Övriga frontendoptimeringar dokumenteras efter hand som de genomförs.
