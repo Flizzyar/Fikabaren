@@ -1,22 +1,31 @@
 # Fikabaren ☕
 
 Fikabaren är webbplatsen för ett litet hantverksbageri och kafé. Applikationen är byggd med
-**React** och **Vite** och används som utgångspunkt i gruppuppgiften *Produktionsoptimerad frontend*.
+**React** och **Vite** och används som utgångspunkt i gruppuppgiften _Produktionsoptimerad frontend_.
 
 > ⚠️ Applikationen fungerar, men den är **inte** optimerad för produktion. Den innehåller
 > avsiktliga brister inom prestanda, leverans och tillgänglighet. Er uppgift är att mäta, hitta och
 > åtgärda dem.
 
+## Publicerade versioner
+
+Båda versionerna är publicerade som Render Static Sites och är tillgängliga samtidigt.
+
+| Version                | Branch     | Tagg              | URL                                           |
+| ---------------------- | ---------- | ----------------- | --------------------------------------------- |
+| Baseline (ursprunglig) | `baseline` | `v0.1.0-baseline` | https://fikabaren-baseline-qv1z.onrender.com/ |
+| Produktion (optimerad) | `main`     | `v1.0.0`          | https://fikabaren-prod-mwsq.onrender.com/     |
+
 ## Sidor
 
-| Route | Innehåll |
-| --- | --- |
-| `/` | Startsida med hero, veckans favoriter, galleri, recensioner och nyhetsbrev |
-| `/meny` | Hela menyn med sök, sortering och kategorifilter |
-| `/meny/:id` | Produktsida, t.ex. `/meny/kanelbulle` |
-| `/om-oss` | Historia, statistik (diagram) och personal |
-| `/kontakt` | Kontaktformulär och karta |
-| `/varukorg` | Varukorg (sparas i `localStorage`) |
+| Route       | Innehåll                                                                   |
+| ----------- | -------------------------------------------------------------------------- |
+| `/`         | Startsida med hero, veckans favoriter, galleri, recensioner och nyhetsbrev |
+| `/meny`     | Hela menyn med sök, sortering och kategorifilter                           |
+| `/meny/:id` | Produktsida, t.ex. `/meny/kanelbulle`                                      |
+| `/om-oss`   | Historia, statistik (diagram) och personal                                 |
+| `/kontakt`  | Kontaktformulär och karta                                                  |
+| `/varukorg` | Varukorg (sparas i `localStorage`)                                         |
 
 ## Kom igång
 
