@@ -1,7 +1,33 @@
-import * as Icons from 'lucide-react'
+import {
+    Camera,
+    Users,
+    AtSign,
+    ShoppingBag,
+    X,
+    Menu,
+    Plus,
+    Minus,
+    Trash2,
+    ArrowLeft,
+    Star,
+    HelpCircle
+} from 'lucide-react'
 
-// Generisk ikonkomponent så att vi kan skriva <Icon name="Coffee" />
+const icons = {
+    Camera,
+    Users,
+    AtSign,
+    ShoppingBag,
+    X,
+    Menu,
+    Plus,
+    Minus,
+    Trash2,
+    ArrowLeft,
+    Star
+}
+
 export default function Icon({ name, size = 20, ...props }) {
-  const Component = Icons[name] || Icons.HelpCircle
-  return <Component size={size} {...props} />
+    const Component = icons[name] || HelpCircle
+    return <Component size={size} {...props} />
 }

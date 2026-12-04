@@ -1,5 +1,4 @@
 import { createContext, useContext, useEffect, useState } from 'react'
-import _ from 'lodash'
 import products from '../data/products'
 
 const CartContext = createContext(null)
@@ -19,22 +18,27 @@ export function CartProvider({ children }) {
 
   const add = (id) => {
     setItems((prev) => {
-      const existing = _.find(prev, { id })
-      if (existing) return _.map(prev, (i) => (i.id === id ? { ...i, qty: i.qty + 1 } : i))
+      const existing = prev.find((item) => item.id === id)
+      if (existing) return prev.map((item) => (item.id === id ? { ...item, qty: item.qty + 1 } : item))
       return [...prev, { id, qty: 1 }]
     })
   }
 
-  const remove = (id) => setItems((prev) => _.reject(prev, { id }))
+  const remove = (id) => setItems((prev) => prev.filter((item) => item.id !== id))
 
   const setQty = (id, qty) =>
-    setItems((prev) => _.compact(_.map(prev, (i) => (i.id === id ? (qty > 0 ? { ...i, qty } : null) : i))))
+    setItems((prev) => prev.flatMap((item) => {
+      if (item.id !== id) return [item]
+      return qty > 0 ? [{ ...item, qty }] : []
+    }))
 
   const clear = () => setItems([])
 
-  const detailed = _.map(items, (i) => ({ ...i, product: _.find(products, { id: i.id }) })).filter((i) => i.product)
-  const count = _.sumBy(items, 'qty')
-  const total = _.sumBy(detailed, (i) => i.qty * i.product.price)
+  const detailed = items
+    .map((item) => ({ ...item, product: products.find((product) => product.id === item.id) }))
+    .filter((item) => item.product)
+  const count = items.reduce((sum, item) => sum + item.qty, 0)
+  const total = detailed.reduce((sum, item) => sum + item.qty * item.product.price, 0)
 
   return (
     <CartContext.Provider value={{ items: detailed, add, remove, setQty, clear, count, total }}>
