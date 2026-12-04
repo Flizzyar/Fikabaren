@@ -12,7 +12,13 @@ export default function Header() {
         <div className="header">
             <div className="header-inner">
                 <div className="logo" onClick={() => navigate('/')}>
-                    <img src="/images/logo.png" />
+                    <img
+                        src="/images/logo.png"
+                        alt="Fikabaren"
+                        width="1600"
+                        height="480"
+                        loading="eager"
+                    />
                 </div>
 
                 <div className={`nav ${open ? 'nav-open' : ''}`}>

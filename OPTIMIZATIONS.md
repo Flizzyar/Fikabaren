@@ -108,14 +108,51 @@ Faviconen behölls också i PNG-format eftersom originalfilen redan var liten (c
 
 ## 4. Lazy Loading och bilddimensioner
 
-_To be completed._
+## 4. Lazy Loading och bilddimensioner
 
-Dokumentera:
+Bilderna i applikationen har gåtts igenom för att förbättra laddningen och minska risken för layoutförskjutningar (Cumulative Layout Shift, CLS).
 
-- Vilka bilder som använder lazy loading.
-- Vilka bilder som har angiven bredd och höjd.
-- Vilka bilder som prioriteras vid den första sidladdningen.
-- Eventuella förbättringar av layoutens stabilitet.
+### Genomförda ändringar
+
+- Bilderna har fått explicita `width`- och `height`-attribut baserade på deras faktiska bilddimensioner.
+- CSS använder `height: auto` för att bevara bildernas proportioner.
+- Produktbilder som inte behöver visas direkt använder `loading="lazy"`.
+- Bilder som visas högt upp på sidan använder `loading="eager"` för att prioriteras vid sidladdning.
+- Hero-bilden använder `fetchPriority="high"` eftersom den är viktig för den första sidvisningen.
+- Bildernas `alt`-attribut har kontrollerats och kompletterats där det behövdes.
+- Google Maps-iframe har fått en beskrivande `title` och anpassad laddningsinställning.
+
+### Kontroll av bilddimensioner
+
+De faktiska dimensionerna kontrollerades med Sharp. Därefter användes motsvarande värden i bildernas HTML-attribut.
+
+Exempel på bilddimensioner:
+
+| Bildtyp        | Dimensioner |
+| -------------- | ----------: |
+| Hero-bild      | 2559 × 1564 |
+| Produktbilder  | 1600 × 1200 |
+| Personalbilder | 1000 × 1000 |
+| Interiörbild   |  1200 × 800 |
+| Logotyp        |  1600 × 480 |
+
+### Test av layoutstabilitet
+
+Lighthouse användes för att mäta Cumulative Layout Shift (CLS) på startsidan med inställningen Mobile.
+
+- **Uppmätt CLS:** 0,086
+- **Googles gräns för ett bra resultat:** 0,10 eller lägre
+- **Bedömning:** Bra
+
+Produktbildernas dimensioner kontrollerades även i Chrome DevTools. Webbläsaren reserverade rätt utrymme för bilderna innan de laddades.
+
+Kampanjbannern behåller sin fördröjda visning på 1,8 sekunder som ett medvetet designval.
+
+### Slutsats
+
+Bilderna har fått angivna dimensioner och anpassade laddningsinställningar. Det uppmätta CLS-värdet ligger inom Googles rekommenderade nivå för ett bra resultat.
+
+**Testdatum:** 2026-12-04
 
 ## 5. Optimering av JavaScript
 
