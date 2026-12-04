@@ -1,20 +1,54 @@
-import moment from 'moment/min/moment-with-locales'
-import _ from 'lodash'
-
-moment.locale('sv')
-
 export const formatPrice = (value) => `${value.toFixed(2).replace('.', ',')} kr`
 
-export const formatDate = (iso) => moment(iso).format('D MMMM YYYY')
+export const formatDate = (iso) => {
+    return new Intl.DateTimeFormat('sv-SE', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+    }).format(new Date(iso))
+}
 
-export const fromNow = (iso) => moment(iso).fromNow()
+export const fromNow = (iso) => {
+    const date = new Date(iso)
+    const now = new Date()
+    const diffSeconds = Math.round((date - now) / 1000)
 
-export const today = () => _.capitalize(moment().format('dddd'))
+    const units = [
+        ['year', 31536000],
+        ['month', 2592000],
+        ['week', 604800],
+        ['day', 86400],
+        ['hour', 3600],
+        ['minute', 60],
+        ['second', 1]
+    ]
+
+    const formatter = new Intl.RelativeTimeFormat('sv', {
+        numeric: 'auto'
+    })
+
+    for (const [unit, seconds] of units) {
+        if (Math.abs(diffSeconds) >= seconds || unit === 'second') {
+            return formatter.format(Math.round(diffSeconds / seconds), unit)
+        }
+    }
+}
+
+export const today = () => {
+    const day = new Intl.DateTimeFormat('sv-SE', {
+        weekday: 'long'
+    }).format(new Date())
+
+    return day.charAt(0).toUpperCase() + day.slice(1)
+}
 
 export const isOpenNow = () => {
-  const now = moment()
-  const day = now.isoWeekday()
-  const open = moment().hour(day >= 6 ? 9 : 7).minute(0)
-  const close = moment().hour(day >= 6 ? 17 : 19).minute(0)
-  return now.isBetween(open, close)
+    const now = new Date()
+    const day = now.getDay()
+    const isWeekend = day === 0 || day === 6
+
+    const open = isWeekend ? 9 : 7
+    const close = isWeekend ? 17 : 19
+
+    return now.getHours() >= open && now.getHours() < close
 }

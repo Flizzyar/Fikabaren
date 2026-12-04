@@ -1,0 +1,130 @@
+{
+  "reviewCount": 2500,
+  "favorites": [
+    {
+      "id": "cafe-latte",
+      "name": "Caffè latte",
+      "category": "drycker",
+      "price": 48,
+      "image": "/images/products/cafe-latte.webp",
+      "description": "Dubbel espresso med ångad mjölk. Välj havre- eller laktosfri mjölk utan extra kostnad.",
+      "allergens": [
+        "mjölk"
+      ],
+      "popular": false,
+      "avg": 2.9,
+      "count": 363,
+      "score": 145.216391184573
+    },
+    {
+      "id": "kladdkaka",
+      "name": "Kladdkaka",
+      "category": "tartor",
+      "price": 48,
+      "image": "/images/products/kladdkaka.webp",
+      "description": "Seg chokladkaka serverad med lättvispad grädde.",
+      "allergens": [
+        "gluten",
+        "mjölk",
+        "ägg"
+      ],
+      "popular": false,
+      "avg": 2.7,
+      "count": 280,
+      "score": 110.20714285714286
+    },
+    {
+      "id": "chokladboll",
+      "name": "Chokladboll",
+      "category": "smakakor",
+      "price": 25,
+      "image": "/images/products/chokladboll.webp",
+      "description": "Havre, kakao, smör och kaffe rullad i pärlsocker eller kokos.",
+      "allergens": [
+        "havre",
+        "mjölk"
+      ],
+      "popular": true,
+      "avg": 3.2,
+      "count": 205,
+      "score": 105.55121951219512
+    },
+    {
+      "id": "bryggkaffe",
+      "name": "Bryggkaffe",
+      "category": "drycker",
+      "price": 32,
+      "image": "/images/products/bryggkaffe.webp",
+      "description": "Mellanrostat kaffe från vårt lokala rosteri. Påtår ingår.",
+      "allergens": [],
+      "popular": true,
+      "avg": 3.1,
+      "count": 283,
+      "score": 103.46272084805655
+    },
+    {
+      "id": "semla",
+      "name": "Semla",
+      "category": "bakverk",
+      "price": 55,
+      "image": "/images/products/semla.webp",
+      "description": "Vetebulle fylld med mandelmassa och vispgrädde. Finns året runt hos oss!",
+      "allergens": [
+        "gluten",
+        "mjölk",
+        "mandel"
+      ],
+      "popular": false,
+      "avg": 3.4,
+      "count": 201,
+      "score": 93.5818407960199
+    },
+    {
+      "id": "chai-te",
+      "name": "Chai latte",
+      "category": "drycker",
+      "price": 52,
+      "image": "/images/products/chai-te.webp",
+      "description": "Kryddigt svart te med kanel, ingefära och kardemumma, toppat med mjölkskum.",
+      "allergens": [
+        "mjölk"
+      ],
+      "popular": false,
+      "avg": 3.5,
+      "count": 162,
+      "score": 93.55308641975309
+    }
+  ],
+  "latestReviews": [
+    {
+      "id": 177,
+      "author": "Leo B.",
+      "productId": "semla",
+      "rating": 4,
+      "date": "2025-09-18T03:09:56.310Z",
+      "text": "Trevlig kommer snabb kanelbullen kaffet så verkligen tillbaka det stämningen alltid kön var kommer tråkig vi lokalen kommer kommer kall saftig långsam semlan dyr helt kön härlig långsam priset fantastisk helt kaffet perfekt.",
+      "helpful": 30,
+      "verified": false
+    },
+    {
+      "id": 300,
+      "author": "Leo B.",
+      "productId": "semla",
+      "rating": 4,
+      "date": "2025-09-18T03:09:56.310Z",
+      "text": "Trevlig kommer snabb kanelbullen kaffet så verkligen tillbaka det stämningen alltid kön var kommer tråkig vi lokalen kommer kommer kall saftig långsam semlan dyr helt kön härlig långsam priset fantastisk helt kaffet perfekt.",
+      "helpful": 30,
+      "verified": false
+    },
+    {
+      "id": 423,
+      "author": "Leo B.",
+      "productId": "semla",
+      "rating": 4,
+      "date": "2025-09-18T03:09:56.310Z",
+      "text": "Trevlig kommer snabb kanelbullen kaffet så verkligen tillbaka det stämningen alltid kön var kommer tråkig vi lokalen kommer kommer kall saftig långsam semlan dyr helt kön härlig långsam priset fantastisk helt kaffet perfekt.",
+      "helpful": 30,
+      "verified": false
+    }
+  ]
+}
