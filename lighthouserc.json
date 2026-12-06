@@ -1,0 +1,22 @@
+{
+  "ci": {
+    "collect": {
+      "url": [
+        "https://fikabaren-prod-mwsq.onrender.com/",
+        "https://fikabaren-prod-mwsq.onrender.com/meny",
+        "https://fikabaren-prod-mwsq.onrender.com/om-oss"
+      ],
+      "numberOfRuns": 3
+    },
+    "assert": {
+      "assertions": {
+        "categories:performance": ["warn", { "minScore": 0.9 }],
+        "categories:accessibility": ["warn", { "minScore": 0.95 }]
+      }
+    },
+    "upload": {
+      "target": "filesystem",
+      "outputDir": "lighthouse-results"
+    }
+  }
+}

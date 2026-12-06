@@ -1,0 +1,36 @@
+name: Lighthouse CI
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 6 * * *'
+  push:
+    branches: [ci/lighthouse]
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Kör Lighthouse CI
+        run: npx --yes @lhci/cli@0.15.1 autorun
+
+      - name: Sammanfattning
+        if: always()
+        run: |
+          echo "## Lighthouse (prod)" >> $GITHUB_STEP_SUMMARY
+          echo "| Sida | Performance | Accessibility |" >> $GITHUB_STEP_SUMMARY
+          echo "| --- | --- | --- |" >> $GITHUB_STEP_SUMMARY
+          jq -r '.[] | select(.isRepresentativeRun) | "| \(.url) | \(.summary.performance * 100 | round) | \(.summary.accessibility * 100 | round) |"' lighthouse-results/manifest.json >> $GITHUB_STEP_SUMMARY
+
+      - name: Spara rapporter
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-rapporter
+          path: lighthouse-results/
