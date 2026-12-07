@@ -5,21 +5,19 @@ import ProductCard from '../components/ProductCard'
 import ReviewList from '../components/ReviewList'
 import Newsletter from '../components/Newsletter'
 import products from '../data/products'
-import reviews from '../data/reviews.json'
-import { scoreProducts, latestReviews } from '../utils/recommendations'
+import homeData from '../data/home-data.json'
 
 export default function Home() {
     const [shownReviews, setShownReviews] = useState([])
 
-    // Räknas om vid varje rendering
-    const favorites = scoreProducts(products, reviews).slice(0, 6)
+    const favorites = homeData.favorites
 
     useEffect(() => {
-        const t = setTimeout(
-            () => setShownReviews(latestReviews(reviews, 3)),
-            900
-        )
-        return () => clearTimeout(t)
+        const timeout = setTimeout(() => {
+            setShownReviews(homeData.latestReviews)
+        }, 900)
+
+        return () => clearTimeout(timeout)
     }, [])
 
     return (
@@ -38,7 +36,7 @@ export default function Home() {
             <div className="section">
                 <h3>Veckans favoriter</h3>
                 <p className="muted">
-                    Utvalda av våra gäster baserat på {reviews.length}{' '}
+                    Utvalda av våra gäster baserat på {homeData.reviewCount}{' '}
                     recensioner.
                 </p>
                 <div className="grid">

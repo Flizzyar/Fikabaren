@@ -1,5 +1,4 @@
-import { useCallback, useState } from 'react'
-import _ from 'lodash'
+import { useEffect, useState } from 'react'
 import ProductCard from '../components/ProductCard'
 import products, { categories } from '../data/products'
 
@@ -9,10 +8,10 @@ export default function Menu() {
     const [category, setCategory] = useState('alla')
     const [sort, setSort] = useState('popular')
 
-    const updateQuery = useCallback(
-        _.debounce((q) => setQuery(q), 250),
-        []
-    )
+    useEffect(() => {
+        const timeout = setTimeout(() => setQuery(input), 250)
+        return () => clearTimeout(timeout)
+    }, [input])
 
     let filtered = products.filter(
         (p) =>
@@ -20,12 +19,28 @@ export default function Menu() {
             (p.name.toLowerCase().includes(query.toLowerCase()) ||
                 p.description.toLowerCase().includes(query.toLowerCase()))
     )
-    if (sort === 'price-asc') filtered = _.sortBy(filtered, 'price')
-    if (sort === 'price-desc') filtered = _.reverse(_.sortBy(filtered, 'price'))
-    if (sort === 'popular')
-        filtered = _.sortBy(filtered, (p) => (p.popular ? 0 : 1))
 
-    const grouped = _.groupBy(filtered, 'category')
+    if (sort === 'price-asc') {
+        filtered = [...filtered].sort((a, b) => a.price - b.price)
+    }
+
+    if (sort === 'price-desc') {
+        filtered = [...filtered].sort((a, b) => b.price - a.price)
+    }
+
+    if (sort === 'popular') {
+        filtered = [...filtered].sort(
+            (a, b) => Number(b.popular) - Number(a.popular)
+        )
+    }
+
+    const grouped = filtered.reduce((groups, product) => {
+        if (!groups[product.category]) {
+            groups[product.category] = []
+        }
+        groups[product.category].push(product)
+        return groups
+    }, {})
 
     return (
         <div className="page">
@@ -40,10 +55,7 @@ export default function Menu() {
                     className="search"
                     placeholder="Sök bland bakverk och drycker..."
                     value={input}
-                    onChange={(e) => {
-                        setInput(e.target.value)
-                        updateQuery(e.target.value)
-                    }}
+                    onChange={(e) => setInput(e.target.value)}
                 />
                 <select value={sort} onChange={(e) => setSort(e.target.value)}>
                     <option value="popular">Populärast</option>
