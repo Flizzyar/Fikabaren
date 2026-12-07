@@ -84,8 +84,12 @@ export default function Menu() {
                 <div key={cat} className="menu-group">
                     <h4>{categories[cat]}</h4>
                     <div className="grid">
-                        {grouped[cat].map((p) => (
-                            <ProductCard key={p.id} product={p} />
+                        {grouped[cat].map((p, index) => (
+                            <ProductCard
+                                key={p.id}
+                                product={p}
+                                loading={index < 3 ? 'eager' : 'lazy'}
+                            />
                         ))}
                     </div>
                 </div>

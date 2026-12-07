@@ -95,6 +95,7 @@ Laddningstiderna kan variera beroende på nätverk, webbläsare och serverförh�
 ### Logotyp och favicon
 
 Logotypen behölls i PNG-format eftersom den optimerade WebP-versionen blev större än originalbilden i PNG-format. Originalet var cirka 19,7 kB medan WebP-versionen blev cirka 28,5 kB.
+
 Därför valdes PNG för logotypen för att undvika en onödig ökning av filstorleken. Övriga bilder konverterades till WebP eftersom det gav mindre filer.
 
 Faviconen behölls också i PNG-format eftersom originalfilen redan var liten (cirka 26 kB). En konvertering till WebP bedömdes därför inte ge någon betydande prestandafördel.
@@ -112,12 +113,14 @@ Bilderna i applikationen har gåtts igenom för att förbättra laddningen och m
 
 ### Genomförda ändringar
 
-- Angivna `width`- och `height`-attribut har lagts till på bilder för att reservera utrymme innan de laddas.
+- Angivna `width`- och `height`-attribut har lagts till på bilder baserade på deras faktiska bilddimensioner.
 - `loading="lazy"` används på bilder som inte behöver laddas direkt vid sidvisning.
 - Hero-bilden prioriteras med `loading="eager"` och `fetchPriority="high"`.
 - Logotypen och andra viktiga bilder laddas med lämplig prioritet.
-- CSS har uppdaterats med `height: auto` där det behövs för att behålla bildernas proportioner.
+- CSS använder `height: auto` för att behålla bildernas proportioner.
 - Hero-bilden flyttades från CSS-bakgrund till ett vanligt img-element för att kunna ange bilddimensioner och laddningsprioritet.
+- Bildernas `alt`-attribut har kontrollerats och kompletterats där det behövdes.
+- Google Maps-iframe har fått en beskrivande `title` och anpassad laddningsinställning.
 
 ### Bilddimensioner
 
@@ -125,17 +128,29 @@ Följande faktiska bilddimensioner användes för att ange attribut i JSX:
 
 | Bildtyp        | Dimensioner |
 | -------------- | ----------: |
-| Hero           | 2559 × 1564 |
+| Hero-bild      | 2559 × 1564 |
 | Produktbilder  | 1600 × 1200 |
-| Interiör       |  1200 × 800 |
+| Interiörbild   |  1200 × 800 |
 | Personalbilder | 1000 × 1000 |
 | Logotyp        |  1600 × 480 |
 
-### Testning
+### Test av layoutstabilitet
 
-- Bildreferenser och bilddimensioner kontrollerades.
-- Bilderna kontrollerades visuellt i webbläsaren.
-- Produktionsbygget genomfördes utan fel.
+Lighthouse användes för att mäta Cumulative Layout Shift (CLS) på startsidan med inställningen Mobile.
+
+- **Uppmätt CLS:** 0,086
+- **Googles gräns för ett bra resultat:** 0,10 eller lägre
+- **Bedömning:** Bra
+
+Produktbildernas dimensioner kontrollerades även i Chrome DevTools. Webbläsaren reserverade rätt utrymme för bilderna innan de laddades.
+
+Kampanjbannern behåller sin fördröjda visning på 1,8 sekunder som ett medvetet designval.
+
+### Slutsats
+
+Bilderna har fått angivna dimensioner och anpassade laddningsinställningar. Det uppmätta CLS-värdet ligger inom Googles rekommenderade nivå för ett bra resultat.
+
+**Testdatum:** 2026-12-04
 
 ## 5. Optimering av JavaScript
 
@@ -155,7 +170,7 @@ Analysen visade att hela Lucide React-bibliotekets ikonexporter importerades via
 
 ### Genomförda optimeringar
 
-- Lucide React ändrades från dynamisk import av hela biblioteket till explicita importer av de ikoner som faktiskt används.
+- Lucide React ändrades från en namespace-import av biblioteket till explicita importer av de ikoner som faktiskt används.
 - Lodash togs bort och dess funktioner ersattes med inbyggda JavaScript-metoder, exempelvis `map`, `filter`, `reduce` och `sort`.
 - Moment togs bort. Datum- och tidsformatering ersattes med `Intl.DateTimeFormat`, `Intl.RelativeTimeFormat` och vanliga JavaScript-funktioner.
 - Chart.js ändrades från automatisk import av alla funktioner till registrering av endast de diagramkomponenter och funktioner som används.
