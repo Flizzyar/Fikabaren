@@ -1,408 +1,193 @@
-# Produktionsoptimering – Fikabaren
+# OPTIMIZATIONS.md – Fikabaren
 
-## 1. Översikt
+## 1. Bildoptimering
 
-Syftet med projektet har varit att förbättra webbplatsens prestanda, laddningstider och tillgänglighet genom att optimera bilder, JavaScript, resurshantering och rendering.
+**Pull Request:** [Länk till PR](https://github.com/Flizzyar/Fikabaren/pull/25)
 
-Arbetet har genomförts stegvis. Först skapades en baseline-version som används som jämförelse. Därefter genomfördes optimeringar i separata utvecklingsgrenar och integrerades i den produktionsoptimerade versionen.
+**Problem**
 
-Projektet innehåller bland annat:
+Originalbilderna var stora och krävde mycket dataöverföring. Det kunde göra att sidorna laddade långsamt, särskilt på mobila enheter.
 
-- Konvertering och komprimering av bilder till WebP.
-- Responsiva bilder för olika skärmstorlekar.
-- Lazy loading och prioritering av viktiga resurser.
-- Minskning och uppdelning av JavaScript.
-- Borttagning av onödiga beroenden och kod.
-- Lokal laddning av typsnitt.
-- Förbättrad layoutstabilitet.
-- Förbättringar av tangentbordsnavigering, fokusmarkeringar och kontrast.
-- Tillgänglighetstester med axe DevTools.
+**Åtgärd**
 
-## 2. Baseline och initial analys
+- Konverterade JPG- och PNG-bilder till WebP med Sharp.
+- Anpassade bildstorlekar och komprimeringsnivåer efter bildtyp.
+- Skapade en separat mobilversion av hero-bilden.
+- Behöll logotypen i PNG eftersom det gav en mindre fil.
 
-Baseline-versionen representerar webbplatsens ursprungliga skick innan produktionsoptimeringarna genomfördes.
+**Teknisk motivering**
 
-Den används som jämförelse för att kunna bedöma effekten av förändringarna.
+WebP kan ge mindre filer än JPG och PNG med bibehållen god bildkvalitet. Mindre bilder minskar mängden data som behöver överföras. Med `<picture>` kan webbläsaren välja en bild som passar skärmstorleken.
 
-### Identifierade problem
+**Resultat – Baseline jämfört med nuvarande**
 
-Vid den initiala analysen identifierades bland annat:
+| Bild     | Baseline | Nuvarande |
+| -------- | -------: | --------: |
+| Hero     | 3 653 kB |    401 kB |
+| Interiör | 3 001 kB |    8,6 kB |
+| Team 1   |   803 kB |   62,6 kB |
+| Team 2   |   799 kB |   63,1 kB |
+| Team 3   |   803 kB |   63,1 kB |
+| Team 4   |   802 kB |   62,6 kB |
 
-- Stora bildfiler som ökade överförd datamängd.
-- Bilder som inte var anpassade för olika skärmstorlekar.
-- En relativt stor JavaScript-bundle.
-- Onödiga eller tunga JavaScript-beroenden.
-- Resurser som kunde laddas mer effektivt.
-- Risk för layoutförskjutningar när innehåll laddades.
-- Förbättringsbehov inom tangentbordsnavigering och synlig fokusmarkering.
+De jämförda bildfilerna minskade sammanlagt från cirka 28 MB till cirka 2,1 MB.
 
-Baseline-versionen finns i Git på grenen `baseline` och är märkt med taggen `v0.1.0-baseline`.
+**Slutsats**
 
-Den optimerade versionen finns på `main` och är märkt med taggen `v1.0.0`.
+Bildoptimeringen minskade filstorlekarna kraftigt och minskar mängden data som behöver laddas ner.
 
-## 3. Bildoptimering
+## 2. Lazy loading och bilddimensioner
 
-### 3.1 Konvertering till WebP
+**Pull Request:** [Länk till PR](https://github.com/Flizzyar/Fikabaren/pull/28)
 
-De ursprungliga bilderna var huvudsakligen i PNG- och JPG-format. Dessa konverterades till WebP med hjälp av Sharp.
+**Problem**
 
-WebP valdes eftersom formatet ofta ger mindre filer än traditionella bildformat samtidigt som bildkvaliteten kan behållas på en bra nivå.
+Bilder som laddades utan rätt prioritering och dimensioner kunde påverka laddningstiden och orsaka layoutförskjutningar.
 
-Optimeringsskriptet använder olika kvalitetsinställningar beroende på bildtyp:
+**Åtgärd**
 
-- Hero-bild: kvalitet 95.
-- Produktbilder: kvalitet 80.
-- Övriga bilder: kvalitet 85.
+- Införde lazy loading för bilder som inte behöver visas direkt.
+- Prioriterade hero-bilden som visas högst upp på sidan.
+- Arbetade med bilddimensioner för att reservera utrymme innan bilderna laddats.
+- Säkerställde att bilder behåller sina proportioner med rätt CSS.
 
-Skriptet använder även storleksbegränsningar för bilderna:
+**Teknisk motivering**
 
-- Hero-bild: maximalt 2560 × 1564 px.
-- Produktbilder: maximalt 1920 × 1200 px.
-- Övriga bilder: maximalt 1200 × 1200 px.
+Lazy loading gör att bilder längre ner på sidan kan vänta med att laddas tills de behövs. Det minskar onödig initial dataöverföring. Bilder som syns direkt ska däremot prioriteras för att inte försämra LCP. Reserverat utrymme och korrekta proportioner minskar CLS.
 
-Bilderna skalas med `withoutEnlargement`, vilket innebär att mindre bilder inte förstoras i onödan.
+**Resultat – Baseline jämfört med nuvarande**
 
-Logotypen behölls i PNG-format eftersom den filen var mindre än den jämförda WebP-versionen.
+| Mätvärde | Baseline | Nuvarande |
+| -------- | -------: | --------: |
+| CLS      |    0,085 |      0,00 |
+| LCP      |   17,1 s |     7,3 s |
 
-### 3.2 Ytterligare komprimering
+**Slutsats**
 
-I en senare optimeringsomgång komprimerades flera av de redan konverterade WebP-bilderna ytterligare.
+Bättre bildprioritering och dimensioner bidrog till stabilare layout och förbättrad laddningsupplevelse.
 
-Git-committen `def3d5b` visar bland annat följande förändringar:
+## 3. JavaScript-optimering och code splitting
 
-| Bild     |     Före |   Efter |
-| -------- | -------: | ------: |
-| Hero     | 1 257 kB |  401 kB |
-| Interiör |   9,5 kB |  8,6 kB |
-| Team 1   |  65,6 kB | 62,6 kB |
-| Team 2   |  66,1 kB | 63,1 kB |
-| Team 3   |  66,2 kB | 63,1 kB |
-| Team 4   |  65,6 kB | 62,6 kB |
+**Pull Request:** [Länk till PR](https://github.com/Flizzyar/Fikabaren/pull/29)
 
-Även produktbilderna komprimerades ytterligare. De flesta minskade från ungefär 48–61 kB till ungefär 24–33 kB. Semla-bilden minskade från cirka 59,5 kB till 49,2 kB.
+**Problem**
 
-### 3.3 Resultat från bildfilerna
+Den ursprungliga JavaScript-bundlen var stor och innehöll beroenden och kod som kunde tas bort eller ersättas. All data behövde inte heller laddas direkt.
 
-Jämförelsen mellan ursprungliga bildfiler och de optimerade bildfilerna visar en stor minskning av den totala filstorleken.
+**Åtgärd**
 
-För de jämförda bilderna minskade den sammanlagda storleken från ungefär 28 MB till ungefär 2,1 MB.
+- Ersatte Lodash med inbyggda JavaScript-metoder där det var möjligt.
+- Ersatte Moment med `Intl.DateTimeFormat`, `Intl.RelativeTimeFormat` och inbyggd JavaScript-funktionalitet.
+- Importerade Lucide-ikoner individuellt i stället för att använda hela ikonbiblioteket.
+- Registrerade endast de Chart.js-komponenter som behövdes.
+- Tog bort äldre och onödig kod, bland annat FikaTracker.
+- Införde dynamisk import av recensionsdata på produktsidor.
+- Genererade startsidedata i förväg med ett byggskript.
 
-Det motsvarar en minskning på cirka 92 procent.
+**Teknisk motivering**
 
-Detta är en jämförelse av filstorlekar i projektet och ska inte förväxlas med uppmätt överförd datamängd i webbläsaren.
+Färre beroenden och mer specifika importer minskar mängden JavaScript som behöver skickas till webbläsaren. Dynamisk import gör att vissa resurser kan laddas först när de behövs. Förgenererad startsidedata minskar beräkningar i webbläsaren.
 
-### 3.4 Jämförelse i Chrome DevTools
+Recensionsfilen hämtas som en separat fil när en produktsida behöver den. Därefter filtreras recensionerna efter produkt-ID i webbläsaren.
 
-I Chrome DevTools Network jämfördes även bildöverföringen mellan baseline och den optimerade versionen.
+**Resultat – Baseline jämfört med nuvarande**
 
-Några exempel på matchade bilder:
+| Mätvärde           | Baseline | Nuvarande |
+| ------------------ | -------: | --------: |
+| Huvudsaklig JS-fil | 4 960 kB |    684 kB |
+| Gzip-storlek       |   888 kB |    137 kB |
 
-| Bild            | Baseline | Optimerad | Minskning |
-| --------------- | -------: | --------: | --------: |
-| Hero            |  2030 kB |    401 kB |   ca 80 % |
-| Bryggkaffe      |   108 kB |   26,6 kB |   ca 75 % |
-| Café latte      |   111 kB |   28,6 kB |   ca 74 % |
-| Chokladboll     |   117 kB |   33,6 kB |   ca 71 % |
-| Kanelbulle      |   115 kB |   30,8 kB |   ca 73 % |
-| Kardemummabulle |   112 kB |   29,4 kB |   ca 74 % |
-| Kladdkaka       |   109 kB |   24,6 kB |   ca 77 % |
-| Semla           |   116 kB |   49,5 kB |   ca 57 % |
+Den huvudsakliga JavaScript-filen minskade med cirka 86 % och gzip-storleken med cirka 85 %.
 
-Resultaten visar att de matchade produktbilderna minskade med ungefär 57–77 procent i den uppmätta överföringen.
+**Slutsats**
 
-Mätvärdena gäller de bilder som kunde matchas mellan mätningarna. De ska därför inte betraktas som en fullständig jämförelse av samtliga bilder på webbplatsen.
+JavaScript-optimeringen minskade mängden kod som behöver överföras. Code splitting gör dessutom att viss data kan laddas separat när den behövs.
 
-## 4. Responsiva bilder och laddning
+## 4. Rendering och typsnitt
 
-### 4.1 Separat hero-bild för mobil
+**Pull Request:** [Länk till PR](https://github.com/Flizzyar/Fikabaren/pull/34)
 
-För att undvika att mobila enheter behöver ladda den större desktopbilden skapades en separat mobilversion:
+**Problem**
 
-- `hero.webp`: cirka 401 kB.
-- `hero-mobile.webp`: cirka 164 kB.
+Externa typsnitt, onödiga beräkningar och förändringar i layouten under laddning kunde försämra användarupplevelsen.
 
-Implementeringen använder HTML-elementet `<picture>` och `<source>` med en media query.
+**Åtgärd**
 
-Vid skärmbredder upp till 800 px kan webbläsaren välja mobilbilden. För större skärmar används desktopbilden som fallback i `<img>`-elementet.
+- Ersatte Google Fonts med lokala Fontsource-typsnitt.
+- Använde `useMemo` för beräkningar som kan återanvändas.
+- Förbättrade laddningen av resurser och rendering.
+- Tog bort fördröjningen av kampanjbannern och reserverade utrymme med en minsta höjd.
 
-Detta gör att rätt bildresurs kan väljas utifrån skärmstorlek och minskar onödig dataöverföring på mobila enheter.
+**Teknisk motivering**
 
-### 4.2 Lazy loading och prioritering
+Lokala typsnitt minskar externa förfrågningar och beroenden. Återanvändning av beräkningar kan minska onödigt arbete vid rendering. Reserverat utrymme minskar risken för layoutförskjutningar.
 
-Bilder som inte behöver visas direkt kan laddas senare med lazy loading.
+**Resultat – Baseline jämfört med nuvarande**
 
-Det minskar mängden resurser som behöver hämtas vid den första sidladdningen.
+| Mätvärde | Baseline | Nuvarande |
+| -------- | -------: | --------: |
+| FCP      |    5,6 s |     2,0 s |
+| LCP      |   17,1 s |     7,3 s |
+| CLS      |    0,085 |      0,00 |
 
-Den viktigaste hero-bilden prioriteras däremot eftersom den visas direkt och kan påverka Largest Contentful Paint (LCP).
+**Slutsats**
 
-För viktiga resurser används även preload där det är lämpligt.
+Rendering och typsnittshantering förbättrades. Sidan visar innehåll snabbare och layouten är stabilare.
 
-Bilder bör ha angivna dimensioner eller en reserverad bildyta för att minska risken för layoutförskjutningar när de laddas.
+## 5. Tillgänglighet
 
-## 5. JavaScript-optimering
+**Pull Request:** [Länk till PR](https://github.com/Flizzyar/Fikabaren/pull/35)
 
-### 5.1 Minskning av JavaScript
+**Problem**
 
-Den ursprungliga JavaScript-bundlen var stor och innehöll flera beroenden som kunde ersättas med enklare lösningar.
+Baseline hade tillgänglighetsproblem, bland annat bristande fokusmarkeringar, saknade tillgängliga namn och kontrastproblem.
 
-Följande förändringar genomfördes:
+**Åtgärd**
 
-- Lucide-ikoner importerades individuellt i stället för att använda ett helt ikonbibliotek.
-- Lodash ersattes med inbyggda JavaScript-metoder där det var möjligt.
-- Moment ersattes med `Intl.DateTimeFormat`, `Intl.RelativeTimeFormat` och inbyggd JavaScript-funktionalitet.
-- Chart.js konfigurerades så att endast nödvändiga komponenter registreras.
-- Onödig kod och äldre funktionalitet togs bort, bland annat FikaTracker och jQuery-relaterad kod.
+- Förbättrade fokusmarkeringar med `:focus-visible`.
+- Gav länkar i footern en tydlig fokusmarkering mot den mörka bakgrunden.
+- Testade tangentbordsnavigering med Tab och Shift+Tab.
+- Kontrollerade färgkontraster mot WCAG AA.
+- Förbättrade semantik och tillgängliga namn där det behövdes.
 
-Syftet var att minska mängden JavaScript som behöver laddas, tolkas och köras i webbläsaren.
+**Teknisk motivering**
 
-### 5.2 Bundle-storlek
+Semantisk HTML och tydliga namn hjälper hjälpmedel att tolka innehållet. Synliga fokusmarkeringar underlättar tangentbordsnavigering. Tillräcklig kontrast gör texten lättare att läsa.
 
-Efter optimeringen såg några av de viktigaste JavaScript-filerna ut så här:
+**Resultat – Baseline jämfört med nuvarande**
 
-| Fil        |     Storlek |      Gzip |
-| ---------- | ----------: | --------: |
-| index.js   |   683,92 kB | 136,62 kB |
-| About.js   |   357,08 kB |  89,40 kB |
-| Home.js    |     9,35 kB |   2,61 kB |
-| Product.js |     4,65 kB |   1,38 kB |
-| reviews.js | 1 091,51 kB | 207,21 kB |
+- Baseline Lighthouse Accessibility: 42 poäng.
+- Nuvarande axe DevTools: 0 rapporterade problem på fem testade sidor.
+- Tab och Shift+Tab testades manuellt.
 
-Den huvudsakliga index-filen minskade från cirka 4 960 kB till cirka 684 kB.
+axe DevTools-resultatet är inte samma sak som en Lighthouse-poäng. Nuvarande Lighthouse Accessibility-poäng ska fyllas i efter en ny mätning.
 
-Den gzip-komprimerade storleken minskade från cirka 888 kB till cirka 137 kB, vilket motsvarar en minskning på ungefär 84,6 procent.
+**Slutsats**
 
-Gzip-värdena används här för att jämföra hur mycket data som kan behöva överföras när komprimeringen används.
+Tillgängligheten förbättrades genom tydligare fokusmarkeringar, tangentbordsnavigering och kontrast. axe DevTools rapporterade inga problem på de fem testade sidorna.
 
-### 5.3 Code splitting
+## 6. HTTP-cache, komprimering och CDN
 
-Code splitting används för att dela upp JavaScript i mindre filer som kan laddas vid behov.
+**Problem**
 
-Produkt- och recensionsfunktionalitet har separerats från den initiala laddningen.
+Effektiv cachehantering och komprimering behövs för att undvika onödiga nedladdningar och minska överföringsmängden.
 
-Det gör att hela recensionsdatan inte behöver laddas direkt när startsidan öppnas.
+**Åtgärd**
 
-Produktvyn importerar `reviews.json` dynamiskt när en produktsida öppnas. Därefter filtreras recensionerna på aktuellt produkt-ID, sorteras med de senaste först och högst fem recensioner visas.
+Arbetet är ännu inte färdigt.
 
-Hela JSON-filen laddas alltså när den dynamiska importen körs, men den behöver inte laddas vid den initiala sidvisningen.
+**Teknisk motivering**
 
-### 5.4 Förgenererad startsidedata
+Cache gör att webbläsaren kan återanvända resurser. Gzip eller Brotli kan minska mängden data som överförs. Ett CDN kan leverera resurser från servrar närmare användaren.
 
-Ett skript, `scripts/generate-home-data.js`, skapar `src/data/home-data.json` innan bygget.
+**Pull Request**
 
-Skriptet läser recensionsdatan och förbereder information som startsidan behöver:
+Ingen färdig PR.
 
-- Totalt antal recensioner.
-- De sex högst rankade favoritprodukterna.
-- De tre senaste recensionerna.
+**Resultat före/efter**
 
-Denna information förbereds vid byggtillfället i stället för att behöva beräknas på nytt vid varje sidvisning.
+Ej uppmätt.
 
-Det minskar arbete i webbläsaren och gör startsidans datahantering enklare.
+**Slutsats**
 
-## 6. Rendering och typsnitt
-
-### 6.1 Lokal laddning av typsnitt
-
-Externa Google Fonts-anrop ersattes med lokalt installerade Fontsource-typsnitt.
-
-Det innebär att webbplatsen kan ladda typsnitten från sina egna resurser i stället för att behöva kontakta en extern typsnittstjänst.
-
-Det kan minska externa förfrågningar och ge bättre kontroll över när typsnitten laddas.
-
-### 6.2 Minskad onödig beräkning
-
-`useMemo` används där beräkningar kan återanvändas mellan renderingar.
-
-Det minskar behovet av att upprepa vissa beräkningar när komponenter renderas om utan att deras relevanta data har ändrats.
-
-Onödiga externa beroenden och äldre kod har också tagits bort för att minska mängden arbete som behöver utföras i webbläsaren.
-
-### 6.3 Layoutstabilitet
-
-För att förbättra layoutstabiliteten har bland annat följande gjorts:
-
-- Bildytor reserveras genom dimensioner och layoutregler.
-- Kampanjbannern har fått en minsta höjd för att minska hopp i layouten.
-- Bannerns tidigare fördröjda visning har tagits bort.
-- Bildladdning och resursprioritering har setts över.
-
-Målet är att innehållet ska ligga stabilt medan sidan laddas.
-
-## 7. Tillgänglighet
-
-Tillgänglighetsarbetet har fokuserat på semantisk HTML, tangentbordsnavigering, synliga fokusmarkeringar och färgkontrast.
-
-### 7.1 Tangentbordsnavigering
-
-Webbplatsens interaktiva element har kontrollerats med tangentbord.
-
-Tab och Shift+Tab användes för att kontrollera att användaren kan navigera mellan sidans fokuserbara element.
-
-Fokusmarkeringar har förbättrats så att det blir tydligare vilket element som är aktivt.
-
-### 7.2 Fokusmarkeringar
-
-En tidigare generell regel tog bort fokusmarkeringar med `outline: none`.
-
-Den har ersatts med en lösning som visar tydliga fokusmarkeringar när användaren navigerar med tangentbord.
-
-Footer-länkarna har dessutom fått en separat ljus fokusmarkering för att synas mot den mörka bakgrunden.
-
-### 7.3 Färgkontrast
-
-Text- och bakgrundsfärger har kontrollerats mot WCAG:s kontrastkrav.
-
-Exempel på kontrollerade kontrastvärden:
-
-| Text och bakgrund      | Kontrast |
-| ---------------------- | -------: |
-| `#4a3b30` på `#f8f1e7` |   9,56:1 |
-| `#75685b` på `#f8f1e7` |   4,82:1 |
-| `#75685b` på `#fffdf9` |   5,32:1 |
-| `#80552f` på `#f8f1e7` |   5,75:1 |
-| Vit text på `#8a4f27`  |   6,40:1 |
-| `#f0dfce` på `#6b4226` |   6,64:1 |
-
-De kontrollerade kombinationerna uppfyller WCAG AA:s krav på minst 4,5:1 för normal text.
-
-### 7.4 axe DevTools
-
-Tillgängligheten kontrollerades med axe DevTools på följande fem sidor:
-
-- Startsidan (`/`)
-- Meny (`/meny`)
-- Produktsida (`/meny/cafe-latte`)
-- Kontaktsida (`/kontakt`)
-- Varukorg (`/varukorg`)
-
-Resultatet var noll rapporterade axe-problem på samtliga fem sidor.
-
-Detta innebär att inga problem rapporterades av verktyget vid dessa tester. Det ersätter inte en fullständig manuell tillgänglighetsgranskning.
-
-## 8. Mätning och resultat
-
-Prestandan har undersökts med Chrome DevTools och Lighthouse.
-
-Chrome DevTools Network användes för att jämföra bildstorlekar och laddning av resurser.
-
-Lighthouse användes för att granska bland annat Performance, LCP, Total Blocking Time och Cumulative Layout Shift.
-
-### 8.1 Lighthouse-resultat
-
-En uppmätt mobilkörning av den optimerade versionen gav följande resultat:
-
-| Mätvärde                 | Resultat |
-| ------------------------ | -------: |
-| Performance              |       73 |
-| First Contentful Paint   |    2,0 s |
-| Largest Contentful Paint |    7,3 s |
-| Total Blocking Time      |   110 ms |
-| Cumulative Layout Shift  |     0,00 |
-| Speed Index              |    2,0 s |
-
-Testet genomfördes med Lighthouse 13.5.0 och en emulerad mobilprofil.
-
-Resultatet visar att layoutstabiliteten är god i den här körningen, med CLS 0,00. LCP är däremot fortfarande ett område som behöver förbättras.
-
-Lighthouse identifierade bland annat möjliga förbättringar kopplade till bildöverföring, render-blocking resurser, oanvänd JavaScript och långa huvudtrådsuppgifter.
-
-## 9. HTTP-cache, komprimering och CDN
-
-**Status: To be continued**
-
-Arbetet med HTTP-cache, komprimering och CDN är inte helt färdigt och behöver följas upp.
-
-Nästa steg är att verifiera `Cache-Control`-headers, kontrollera om Brotli eller Gzip används och undersöka hur statiska resurser cachelagras i den publicerade versionen.
-
-## 10. Sammanfattning
-
-Arbetet har resulterat i flera konkreta förbättringar:
-
-- Bilder har konverterats till WebP och komprimerats ytterligare.
-- En separat mobilversion av hero-bilden har skapats.
-- Bildstorlekarna har minskat kraftigt jämfört med originalfilerna.
-- JavaScript-bundlen har minskats genom borttagning och ersättning av beroenden.
-- Code splitting används för att skjuta upp laddning av viss funktionalitet.
-- Startsidedata förbereds vid byggtillfället.
-- Externa typsnitt har ersatts med lokala typsnitt.
-- Layoutstabiliteten har förbättrats.
-- Fokusmarkeringar och tangentbordsnavigering har förbättrats.
-- axe DevTools rapporterade noll problem på de fem testade sidorna.
-
-Den största dokumenterade förbättringen är minskningen av bildstorlekar och JavaScript-bundlen.
-
-Det finns fortfarande områden att följa upp, framför allt LCP, upprepade Lighthouse-mätningar och verifiering av HTTP-cache och komprimering.
-
-## 11. Reflektion
-
-### Vad är skillnaden mellan bundling, minifiering och komprimering?
-
-Bundling innebär att flera JavaScript- eller CSS-filer paketeras i färre filer. Det kan minska antalet nätverksförfrågningar och göra resurshanteringen enklare.
-
-Minifiering innebär att onödiga tecken och mellanrum tas bort från koden utan att funktionaliteten förändras. Det minskar filstorleken.
-
-Komprimering innebär att data kodas mer effektivt vid överföring, exempelvis med Gzip eller Brotli. Webbläsaren packar sedan upp datan innan den används.
-
-### Vad händer från build till webbläsare?
-
-När projektet byggs analyserar byggverktyget koden och skapar produktionsfiler.
-
-JavaScript och CSS bearbetas, resurser optimeras och filerna placeras i byggmappen.
-
-När en användare öppnar webbplatsen hämtar webbläsaren HTML-dokumentet. Därefter hämtas de resurser som behövs, exempelvis CSS, JavaScript, bilder och typsnitt.
-
-Webbläsaren tolkar och kör JavaScript, bygger sidans innehåll och renderar det på skärmen.
-
-### Hur påverkar cache och CDN prestandan?
-
-Cache gör att resurser kan återanvändas i stället för att hämtas på nytt vid varje sidvisning.
-
-Det kan minska laddningstiden och mängden överförd data.
-
-Ett CDN kan leverera resurser från en server geografiskt närmare användaren, vilket kan minska fördröjningen.
-
-### Vilka optimeringar gav störst effekt?
-
-Bildoptimeringen gav en stor minskning av den totala filstorleken. Den huvudsakliga JavaScript-bundlen minskade också kraftigt efter att onödiga beroenden tagits bort och kod delats upp.
-
-Den separata mobilbilden gör dessutom att mindre enheter kan använda en mindre resurs.
-
-### Hur bidrar optimering till hållbarhet?
-
-Mindre bilder och JavaScript innebär att mindre data behöver överföras.
-
-Det kan minska nätverkstrafik, energianvändning och belastning på användarens enhet och servrar.
-
-Optimering kan därför bidra till en mer resurseffektiv webbplats samtidigt som användarupplevelsen förbättras.
-
-## 12. AI-användning
-
-AI har använts som stöd under utvecklingsarbetet för att:
-
-- Förklara och diskutera optimeringsmetoder.
-- Hjälpa till att analysera JavaScript och bildhantering.
-- Föreslå förbättringar av tillgänglighet.
-- Hjälpa till med felsökning och dokumentation.
-- Strukturera mätresultat och tekniska slutsatser.
-
-AI-förslag har granskats mot den faktiska koden och testats innan de har använts.
-
-AI har därmed använts som ett hjälpmedel, men beslut och verifiering har gjorts utifrån projektets kod och tester.
-
-### Exempel på felaktiga eller mindre lämpliga AI-förslag
-
-Under arbetet upptäckte vi att AI-genererade förslag inte alltid fungerade som tänkt och behövde granskas och testas innan de kunde användas.
-
-**1. Bildstorlekar och CSS**
-
-AI föreslog att ange `width` och `height` på bilder för att minska layoutförskjutningar (CLS). Bilderna blev då utradgna och kostiga och AI visste inte varför. Jag förstod först inte heller men kom slutligen på att vi även behövde anpassa CSS, exempelvis med `height: auto`, för att bilden skulle behålla sina proportioner och inte visas utdragen eller förvrängd.
-
-Vi fick därför komplettera bildhanteringen med rätt CSS-regler.
-
-**2. Lazy loading på en bild högst upp på sidan**
-
-AI föreslog lazy loading på en bild som visades högt upp på sidan. Det var inte lämpligt eftersom bilden behövde laddas direkt och kunde påverka Largest Contentful Paint (LCP).
-
-**3. Largest Contentful Paint (LCP)**
-
-Trots flera försök lyckades vi inte få ner LCP-värdet så mycket som vi hade önskat. AI gav förslag på möjliga förbättringar, men vi fick inte tillräcklig effekt i våra tester.
+Detta område behöver färdigställas. Nästa steg är att kontrollera `Cache-Control`, verifiera Brotli/Gzip och undersöka cachehanteringen på den publicerade webbplatsen.
