@@ -2,301 +2,262 @@
 
 ## 1. Översikt
 
-Detta dokument beskriver de prestanda- och tillgänglighetsförbättringar som genomförs i Fikabarens React/Vite-applikation.
+Detta dokument beskriver prestanda- och tillgänglighetsförbättringar som genomförts i Fikabarens React/Vite-applikation.
 
-Målet är att förbättra:
+Målet har varit att förbättra:
 
-- Sidornas laddningstid.
-- Bildladdning och bildhantering.
-- Storleken på JavaScript-filer.
-- Effektiviteten vid rendering.
-- Tillgängligheten.
-- Tangentbordsnavigeringen.
+- Bildoptimering och laddning.
+- JavaScript-storlek och koddelning.
+- Rendering och typsnittsladdning.
+- Sidornas visuella stabilitet (CLS).
+- Tillgänglighet och användarvänlighet.
 
 ## 2. Inledande analys
 
-Den inledande analysen av projektet identifierade flera områden som kunde förbättras:
+Den inledande analysen identifierade flera förbättringsområden:
 
-- Stora bildfiler och avsaknad av responsiva bildformat.
-- Bilder som saknade angivna dimensioner och lazy loading.
+- Stora bildfiler och avsaknad av responsiva bildversioner.
+- Bilder utan angivna dimensioner och anpassad lazy loading.
 - Statiska importer av alla sidkomponenter.
-- Onödiga beräkningar vid rendering av komponenter.
-- Stora mängder recensionsdata som laddas av frontend.
-- Flera fontförfrågningar.
-- Bilder som saknade alt-attribut.
-- Avsaknad av synliga fokusmarkeringar för tangentbordsnavigering.
-- Interaktiva element som saknade semantisk HTML.
+- Onödiga JavaScript-beroenden.
+- Stora mängder recensionsdata som laddades av frontend.
+- Externa förfrågningar för typsnitt via Google Fonts.
+- Onödiga beräkningar vid rendering.
+- Layoutförskjutningar när innehåll visades efter en fördröjning.
+- Brister i tangentbordsfokus och tillgänglighet.
 
 ## 3. Bildoptimering
 
-Stora JPG- och PNG-bilder konverterades till WebP för att minska filstorleken och förbättra laddningstiderna.
-
-### Ursprungliga bilder
-
-Den ursprungliga bildsamlingen innehöll cirka 27 MB bilder, bland annat:
-
-- Hero-bild: 3,48 MB (3600 × 2200 pixlar).
-- Interiörbild: 2,86 MB (2400 × 1600 pixlar).
-- Produktbilder: cirka 1,5 MB styck (1600 × 1200 pixlar).
-- Personalbilder: cirka 0,77 MB styck (1000 × 1000 pixlar).
+Stora JPG- och PNG-bilder konverterades till WebP för att minska filstorleken och mängden data som behöver överföras.
 
 ### Genomförda optimeringar
 
-Ett Node.js-skript med hjälp av Sharp skapades för att automatisera bildoptimeringen.
+Ett Node.js-skript med Sharp skapades för att automatisera bildoptimeringen.
 
-Följande inställningar användes:
+Följande inställningar används:
 
-- Hero-bilden: maximal storlek 2560 × 1564 pixlar och WebP-kvalitet 95.
-- Produktbilder: maximal storlek 1920 × 1200 pixlar och WebP-kvalitet 80.
-- Personalbilder och interiörbilder: maximal storlek 1200 × 1200 pixlar och WebP-kvalitet 85.
+- Hero-bild: maximal storlek 2560 × 1564 pixlar, WebP-kvalitet 80.
+- Produktbilder: maximal storlek 1920 × 1200 pixlar, WebP-kvalitet 80.
+- Personal- och interiörbilder: maximal storlek 1200 × 1200 pixlar, WebP-kvalitet 85.
 
-Skriptet sparar bilderna i WebP-format och behåller den ursprungliga mappstrukturen.
+Övriga ändringar:
 
-### Övriga ändringar
+- Bildreferenser uppdaterades till WebP.
+- En separat mobilversion av hero-bilden skapades.
+- `<picture>` används för att välja bild efter skärmbredd.
+- Hero-bilden prioriteras med preload och hög laddningsprioritet.
+- Logotyp och favicon behölls i PNG-format.
+- Skriptet sparades i `scripts/optimize-images.js`.
+- Sharp installerades som utvecklingsberoende.
 
-- Bildreferenserna i projektet uppdaterades till WebP-filer.
-- Gamla JPG- och PNG-bilder togs bort efter att de nya bilderna hade kontrollerats.
-- Logotypen behölls i PNG-format eftersom den gav en mindre filstorlek än WebP-versionen.
-- Favicon behölls i PNG-format.
-- Optimeringsskriptet sparades i `scripts/optimize-images.js` för framtida användning.
-- Sharp installerades som ett utvecklingsberoende.
+### Resultat – bildmätning
 
-### Resultat – filstorlek
+Bilderna jämfördes i Chrome DevTools under Network med cache avstängd. Båda versionerna testades som produktionsbyggen.
 
-Följande jämförelse gjordes mellan den gamla och den optimerade versionen:
+| Bildtyp       |   Baseline |    Optimerad |  Minskning |
+| ------------- | ---------: | -----------: | ---------: |
+| Hero          |   2 030 kB |       401 kB |     80,2 % |
+| Produktbilder | 108–117 kB | 24,6–49,5 kB | ca 57–77 % |
 
-| Bildtyp       | Före optimering | Efter optimering |
-| ------------- | --------------: | ---------------: |
-| Produktbilder |      108–117 kB |         48–61 kB |
-| Hero-bild     |        2 029 kB |         1 288 kB |
-| Interiörbild  |          195 kB |           9,8 kB |
+**Resultat:** Hero-bilden och produktbilderna blev betydligt mindre efter optimeringen. Det minskar mängden data som behöver överföras till webbläsaren.
 
-Den uppmätta minskningen av filstorleken var:
+Laddningstiderna varierade mellan mätningarna och används därför inte som ett säkert jämförelsemått.
 
-- Produktbilder: cirka 44–59 %.
-- Hero-bild: cirka 36,5 %.
-- Interiörbild: cirka 95 %.
+## 4. Lazy Loading och layoutstabilitet
 
-### Resultat – laddningstid
-
-Bildladdningen testades med Chrome DevTools Network-panel. Cache var avstängd och Service Worker förbikopplad under testerna.
-
-| Bildtyp       |    Före optimering | Efter optimering |
-| ------------- | -----------------: | ---------------: |
-| Produktbilder | cirka 964–1 130 ms |         24–61 ms |
-| Hero-bild     |             803 ms |            96 ms |
-| Interiörbild  |           1 150 ms |            53 ms |
-| Logotyp (PNG) |             884 ms |            23 ms |
-
-Mätningarna visar förbättrade laddningstider efter optimeringen.
-
-Laddningstiderna kan variera beroende på nätverk, webbläsare och serverförhållanden. Resultaten ska därför ses som mätvärden från de genomförda testerna.
-
-### Logotyp och favicon
-
-Logotypen behölls i PNG-format eftersom den optimerade WebP-versionen blev större än originalbilden i PNG-format. Originalet var cirka 19,7 kB medan WebP-versionen blev cirka 28,5 kB.
-
-Därför valdes PNG för logotypen för att undvika en onödig ökning av filstorleken. Övriga bilder konverterades till WebP eftersom det gav mindre filer.
-
-Faviconen behölls också i PNG-format eftersom originalfilen redan var liten (cirka 26 kB). En konvertering till WebP bedömdes därför inte ge någon betydande prestandafördel.
-
-### Slutkontroll
-
-- Alla bilder kontrollerades visuellt i webbläsaren.
-- Inga märkbara kvalitetsproblem upptäcktes.
-- Gamla bildfiler togs bort efter verifiering.
-- Produktionsbygget genomfördes utan fel med `npm run build`.
-
-## 4. Lazy Loading och bilddimensioner
-
-Bilderna i applikationen har gåtts igenom för att förbättra laddningen och minska risken för layoutförskjutningar (Cumulative Layout Shift, CLS).
+Bilderna har gåtts igenom för att förbättra laddningen och minska risken för layoutförskjutningar.
 
 ### Genomförda ändringar
 
-- Angivna `width`- och `height`-attribut har lagts till på bilder baserade på deras faktiska bilddimensioner.
-- `loading="lazy"` används på bilder som inte behöver laddas direkt vid sidvisning.
-- Hero-bilden prioriteras med `loading="eager"` och `fetchPriority="high"`.
-- Logotypen och andra viktiga bilder laddas med lämplig prioritet.
-- CSS använder `height: auto` för att behålla bildernas proportioner.
-- Hero-bilden flyttades från CSS-bakgrund till ett vanligt img-element för att kunna ange bilddimensioner och laddningsprioritet.
-- Bildernas `alt`-attribut har kontrollerats och kompletterats där det behövdes.
-- Google Maps-iframe har fått en beskrivande `title` och anpassad laddningsinställning.
+- `width` och `height` har lagts till på bilder för att reservera utrymme innan de laddas.
+- `loading="lazy"` används på bilder som inte behöver visas direkt.
+- Hero-bilden använder `loading="eager"` och `fetchPriority="high"`.
+- Hero-bilden förladdas via `rel="preload"`.
+- CSS använder `object-fit` där det behövs.
+- Hero-bilden använder `<picture>` för en separat mobilversion.
+- Google Maps-iframe har en beskrivande `title` och anpassad laddningsinställning.
 
 ### Bilddimensioner
 
-Följande faktiska bilddimensioner användes för att ange attribut i JSX:
-
 | Bildtyp        | Dimensioner |
 | -------------- | ----------: |
-| Hero-bild      | 2559 × 1564 |
+| Hero           | 2559 × 1564 |
+| Mobil hero     | 1030 × 1564 |
 | Produktbilder  | 1600 × 1200 |
-| Interiörbild   |  1200 × 800 |
+| Interiör       |  1200 × 800 |
 | Personalbilder | 1000 × 1000 |
 | Logotyp        |  1600 × 480 |
 
-### Test av layoutstabilitet
+### Kampanjbanner och CLS
 
-Lighthouse användes för att mäta Cumulative Layout Shift (CLS) på startsidan med inställningen Mobile.
+Kampanjbannern visades tidigare med en fördröjning på 1,8 sekunder. Fördröjningen togs bort så att bannern visas direkt.
 
-- **Uppmätt CLS:** 0,086
-- **Googles gräns för ett bra resultat:** 0,10 eller lägre
-- **Bedömning:** Bra
-
-Produktbildernas dimensioner kontrollerades även i Chrome DevTools. Webbläsaren reserverade rätt utrymme för bilderna innan de laddades.
-
-Kampanjbannern behåller sin fördröjda visning på 1,8 sekunder som ett medvetet designval.
-
-### Slutsats
-
-Bilderna har fått angivna dimensioner och anpassade laddningsinställningar. Det uppmätta CLS-värdet ligger inom Googles rekommenderade nivå för ett bra resultat.
-
-**Testdatum:** 2026-12-04
-
-## 5. Optimering av JavaScript
-
-En analys av produktionsbygget genomfördes för att identifiera stora JavaScript-filer, onödiga beroenden och kod som kunde optimeras.
-
-### Inledande analys
-
-Den ursprungliga JavaScript-bundlen hade följande storlek:
-
-| Fil      |     Storlek |      Gzip |
-| -------- | ----------: | --------: |
-| index.js | 4 960,32 kB | 887,78 kB |
-
-Analysen visade att hela Lucide React-bibliotekets ikonexporter importerades via en namespace-import, trots att applikationen bara använde ett begränsat antal ikoner.
-
-Även Lodash och Moment bidrog med funktionalitet som i flera fall kunde ersättas med inbyggda JavaScript-funktioner.
-
-### Genomförda optimeringar
-
-- Lucide React ändrades från en namespace-import av biblioteket till explicita importer av de ikoner som faktiskt används.
-- Lodash togs bort och dess funktioner ersattes med inbyggda JavaScript-metoder, exempelvis `map`, `filter`, `reduce` och `sort`.
-- Moment togs bort. Datum- och tidsformatering ersattes med `Intl.DateTimeFormat`, `Intl.RelativeTimeFormat` och vanliga JavaScript-funktioner.
-- Chart.js ändrades från automatisk import av alla funktioner till registrering av endast de diagramkomponenter och funktioner som används.
-- Onödigt stora recensionsimporter på startsidan och produktsidorna ersattes med dynamisk laddning och förgenererad data.
+En behållare med `min-height: 48px` reserverar utrymme för bannern. Den kan även stängas av utan att sidan behöver laddas om.
 
 ### Resultat
 
-Efter optimeringarna hade de viktigaste JavaScript-filerna följande storlek:
+Lighthouse användes för att mäta CLS på startsidan med mobilinställningar.
 
-| Fil        |     Storlek |      Gzip |
-| ---------- | ----------: | --------: |
-| index.js   |   683,92 kB | 136,62 kB |
-| About.js   |   357,08 kB |  89,40 kB |
-| Home.js    |     9,35 kB |   2,61 kB |
-| Product.js |     4,65 kB |   1,38 kB |
-| reviews.js | 1 091,51 kB | 207,21 kB |
+- Ursprungligt CLS: 0,086.
+- Slutligt CLS: 0,00.
+- Gränsen för ett bra resultat enligt Google: högst 0,10.
 
-Den ursprungliga huvudfilen minskade från 887,78 kB till 136,62 kB gzip.
+Det slutliga testet registrerade ingen layoutförskjutning.
 
-Det motsvarar en minskning på cirka 84,6 % för huvudfilen.
+## 5. JavaScript-optimering
 
-Recensionsfilen är fortfarande relativt stor, men laddas nu separat när den behövs i stället för att ingå i startsidans eller produktsidans första JavaScript-fil.
+JavaScript analyserades för att minska mängden kod som behöver laddas och köras.
 
-Observera att jämförelsen avser storleken på huvudfilen före och efter optimering. Efter koddelningen är JavaScript fördelat på flera filer.
+### Genomförda ändringar
 
-Vites bygginställning `minify: false` behölls under arbetet. Därför används gzip-storlekarna som huvudsakligt jämförelsemått.
-
-## 6. Koddelning (Code Splitting)
-
-För att minska mängden JavaScript som behöver laddas vid första sidvisningen infördes koddelning med React.lazy och Suspense.
-
-### Lazy loading av sidor
-
-Sidkomponenterna ändrades från statiska importer till dynamiska importer med `React.lazy`.
-
-Det innebär att JavaScript för en sida laddas först när användaren besöker den aktuella rutten.
-
-En Suspense-komponent används för att visa ett laddningsmeddelande medan sidans kod hämtas.
-
-### Optimering av recensionsdata
-
-Projektet innehåller 2 500 recensioner i en JSON-fil på cirka 1,17 MB.
-
-Tidigare laddades recensionerna även på startsidan för att beräkna favoritprodukter och visa de senaste recensionerna.
-
-Detta ändrades genom att:
-
-- Ett Node.js-skript skapades i `scripts/generate-home-data.js`.
-- Skriptet beräknar favoritprodukter och hämtar ut de tre senaste recensionerna.
-- Resultatet sparas i `src/data/home-data.json`.
-- Ett `prebuild`-kommando lades till i `package.json`, så att startsidedatan genereras automatiskt före varje produktionsbygge.
-- Startsidan använder den mindre förgenererade JSON-filen i stället för att läsa in alla recensioner.
-- Produktsidan använder dynamisk import för att hämta hela recensionsfilen först när en produktsida öppnas.
+- Lucide-importer begränsades till de ikoner som faktiskt används.
+- Lodash ersattes med inbyggda JavaScript-metoder.
+- Moment ersattes med `Intl.DateTimeFormat`, `Intl.RelativeTimeFormat` och inbyggd JavaScript-funktionalitet.
+- Chart.js begränsades till nödvändiga komponenter.
+- Äldre FikaTracker och dess jQuery-beroende togs bort.
 
 ### Resultat
 
-Före ändringen innehöll `Product.js` hela recensionsdatan och var 208,68 kB gzip.
+Huvudfilens storlek minskade från 4 960,32 kB till 683,92 kB.
 
-Efter ändringen blev resultatet:
+| Huvudfil     |        Före |     Efter |
+| ------------ | ----------: | --------: |
+| Okomprimerad | 4 960,32 kB | 683,92 kB |
+| Gzip         |   887,78 kB | 136,62 kB |
 
-| Fil        |           Före |        Efter |
-| ---------- | -------------: | -----------: |
-| Product.js | 208,68 kB gzip | 1,38 kB gzip |
-| Home.js    |   2,30 kB gzip | 2,61 kB gzip |
+Det motsvarar en minskning av huvudfilens gzip-storlek med cirka 84,6 %.
 
-Recensionsfilen skapades som en separat fil på 207,21 kB gzip.
+## 6. Koddelning och recensionsdata
 
-Det innebär att `Product.js` minskade med cirka 99,3 %.
+Koddelning infördes med `React.lazy` och `Suspense` så att sidkomponenter kan laddas när de behövs i stället för att allt behöver ingå i den första JavaScript-laddningen.
 
-### Slutsats
+Även recensionsdatan delades upp för att undvika att alla recensioner behöver laddas på varje sida.
 
-Koddelningen gör att besökaren inte behöver ladda JavaScript och recensionsdata för sidor som inte besöks.
+### Genomförda ändringar
 
-Tillsammans med förgenereringen av startsidedatan minskar detta mängden JavaScript som behöver hämtas vid första sidvisningen.
+- Sidkomponenter laddas dynamiskt.
+- Recensionsdata flyttades till separat laddning för produktsidor.
+- Ett skript, `scripts/generate-home-data.js`, skapades för att generera en mindre datamängd till startsidan.
+- `prebuild` används för att skapa startsidedata inför produktionsbygget.
+- Startsidan använder `src/data/home-data.json` för favoritprodukter och de senaste recensionerna.
+- Produktsidorna laddar recensionerna separat och hämtar endast recensionerna som hör till den aktuella produkten.
+
+### Resultat
+
+Startsidan behöver inte ladda hela recensionsdatamängden. Den använder i stället en mindre, förgenererad datafil med det innehåll som behövs där.
+
+På produktsidorna laddas recensionerna separat. Varje produktsida hämtar därmed endast sina egna recensioner i stället för att ladda recensioner för samtliga produkter.
+
+Produktkod och recensionsdata delas upp i separata filer. Den uppmätta gzip-storleken för produktfilen minskade från 208,68 kB till 1,38 kB, medan recensionerna laddas i en separat fil.
+
+Det minskar mängden JavaScript och data som behöver hämtas vid den initiala sidladdningen och gör att onödig recensionsdata inte behöver laddas för den aktuella sidan.
 
 ## 7. Rendering och typsnitt
 
-_To be completed._
+Rendering och beräkningar har effektiviserats för att undvika onödigt arbete.
 
-Dokumentera:
+### Genomförda ändringar
 
-- Förbättringar av rendering.
-- Optimerade beräkningar och memoization.
-- Förbättringar av typsnittsladdning.
-- Eventuella onödiga fontförfrågningar som tagits bort.
+- `useMemo` används för att undvika att vissa beräkningar görs om i onödan.
+- Startsidedata förbereds genom ett byggskript.
+- Äldre och onödiga beroenden har tagits bort.
+- Google Fonts har ersatts med lokalt laddade typsnitt via Fontsource.
 
-## 8. Tillgänglighetsförbättringar
+### Resultat
 
-_To be completed._
+Lokala typsnitt minskar behovet av externa förfrågningar till Google Fonts. Förgenererad startsidedata och effektivare beräkningar minskar även onödigt arbete vid sidvisning.
 
-Dokumentera:
+## 8. Tillgänglighet
 
-- Förbättringar av semantisk HTML.
-- Alt-attribut för bilder.
-- Tangentbordsnavigering.
-- Fokusmarkeringar.
-- Formuläretiketter och tillgängliga kontroller.
+Tillgänglighetsförbättringar genomfördes för att göra applikationen enklare att använda med tangentbord och hjälpmedel.
+
+### Genomförda ändringar
+
+- Semantisk HTML används för sidornas struktur.
+- Bilder har relevanta alt-texter där de förmedlar information.
+- Tangentbordsfokus har förbättrats med `:focus-visible`.
+- Tydliga fokusmarkeringar används på interaktiva element.
+- Footerns fokusmarkering anpassades med en ljus kontur för bättre synlighet mot den mörka bakgrunden.
+- Länkbeskrivningar har förtydligats där flera länkar tidigare hade samma text. Produktlänkarna använder bland annat unika `aria-label`-beskrivningar.
+
+### Tester
+
+Axe DevTools användes på följande sidor:
+
+- Startsidan (`/`)
+- Menyn (`/meny`)
+- Produktsidan (`/meny/cafe-latte`)
+- Kontaktsidan (`/kontakt`)
+- Varukorgen (`/varukorg`)
+
+**Resultat:** 0 rapporterade Axe-problem på samtliga fem sidor.
+
+Manuell tangentbordstestning genomfördes med Tab och Shift + Tab. Fokusmarkeringarna kontrollerades och footerns fokusutseende justerades.
+
+Färgkontraster kontrollerades också mot WCAG:s krav för normal text. De kontrollerade färgkombinationerna klarade kontrastkraven.
 
 ## 9. Tester och resultat
 
 ### Genomförda tester
 
-- Produktionsbygget kontrollerades med `npm run build` utan fel.
-- Bildstorlekar och laddningstider jämfördes med Chrome DevTools.
-- Cache och Service Worker förbikopplades vid nätverkstesterna.
-- Bilderna kontrollerades visuellt i webbläsaren.
+- Produktionsbygget kontrollerades med `npm run build`.
+- Bildstorlekar jämfördes i Chrome DevTools.
+- Cache stängdes av vid bildmätningarna.
 - JavaScript-bundlens storlek jämfördes före och efter optimering.
-- Lazy loading av sidor och recensioner verifierades genom produktionsbygget.
-- Automatisk generering av startsidedata testades genom `prebuild`.
+- Koddelning och laddning av recensionsdata kontrollerades.
+- Lokala typsnitt kontrollerades i webbläsaren.
+- Hero-bildens mobilversion kontrollerades med `currentSrc` och naturliga bilddimensioner.
+- CLS jämfördes före och efter ändringarna.
+- Axe DevTools användes på fem sidor.
+- Tangentbordsnavigering testades manuellt.
 
-### Kvarstående tester
+### Slutligt Lighthouse-resultat
 
-- Lighthouse-resultat för prestanda efter JavaScript-optimeringarna.
-- Tillgänglighetstester.
-- Kontroll av tangentbordsnavigering och fokusmarkeringar.
+Det slutliga Lighthouse-testet genomfördes på mobil med emulerad Moto G Power, långsam 4G-anslutning och Lighthouse 13.5.0.
+
+| Mätvärde                       | Resultat |
+| ------------------------------ | -------: |
+| Performance                    |       73 |
+| First Contentful Paint (FCP)   |    2,0 s |
+| Largest Contentful Paint (LCP) |    7,3 s |
+| Total Blocking Time (TBT)      |   110 ms |
+| Cumulative Layout Shift (CLS)  |     0,00 |
+| Speed Index                    |    2,0 s |
+
+Lighthouse visade även följande möjliga förbättringar:
+
+- Bildleverans: uppskattad besparing cirka 471 KiB.
+- Render-blockerande resurser: cirka 450 ms.
+- Oanvänd JavaScript: cirka 37 KiB.
+- Sju långa uppgifter på huvudtråden.
+
+### Kvarvarande mätarbete
+
+Lighthouse-resultatet ovan är från en enskild körning, inte medianen av fem körningar.
+
+För att slutföra uppgiftens fullständiga mätkrav återstår:
+
+- Fem Lighthouse-körningar per sida.
+- Mätning av minst tre sidor, inklusive startsidan.
+- Jämförelse av medianvärden för baseline och optimerad version.
+- Dokumentation av kalla och varma cachemätningar.
+- Kontroll och dokumentation av HTTP-headers för cache och komprimering.
 
 ## 10. Sammanfattning
 
-Frontendoptimeringarna har omfattat bildoptimering, lazy loading, JavaScript-optimering och koddelning.
+Fikabaren har optimerats genom bildkomprimering, lazy loading, JavaScript-optimering, koddelning, effektivare rendering och lokal typsnittsladdning.
 
-Bildoptimeringen med Sharp och WebP resulterade i mindre bildfiler och kortare uppmätta laddningstider.
+De tydligaste resultaten är:
 
-JavaScript-bundlen optimerades genom att onödiga beroenden togs bort, importer begränsades och koddelning infördes. Huvudfilens gzip-storlek minskade med cirka 84,6 % jämfört med den ursprungliga versionen.
+- Hero-bildens överförda storlek minskade från 2 030 kB till 401 kB, cirka 80,2 %.
+- Produktbilderna minskade med cirka 57–77 % i de jämförda mätningarna.
+- Huvudfilens gzip-storlek minskade med cirka 84,6 %.
+- Startsidan använder en mindre, förgenererad datamängd.
+- Produktsidorna laddar endast recensionerna som hör till respektive produkt.
+- Lokala typsnitt ersatte externa Google Fonts-förfrågningar.
+- CLS minskade från 0,086 till 0,00.
+- Axe DevTools rapporterade 0 problem på de fem testade sidorna.
 
-Recensionsdata laddas nu separat när den behövs, och startsidans favoritprodukter genereras automatiskt inför produktionsbygget.
+Det slutliga Lighthouse-testet visade Performance 73, FCP 2,0 sekunder, LCP 7,3 sekunder, TBT 110 ms och CLS 0,00.
 
-Produktionsbygget har genomförts utan fel efter ändringarna.
-
-Ytterligare tester av prestanda och tillgänglighet återstår.
+Optimeringarna har gett tydliga förbättringar, men ytterligare Lighthouse-mätningar och kontroll av HTTP-cache och komprimering behövs för att verifiera hela projektets prestandamål.
