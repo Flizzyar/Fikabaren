@@ -6,6 +6,7 @@ import { formatPrice } from '../utils/format'
 import ReviewList from '../components/ReviewList'
 import ProductCard from '../components/ProductCard'
 import Icon from '../components/Icon'
+const reviewFiles = import.meta.glob('../data/reviews/by-product/*.json')
 
 export default function Product() {
     const { id } = useParams()
@@ -15,16 +16,32 @@ export default function Product() {
     useEffect(() => {
         let cancelled = false
 
-        import('../data/reviews.json').then(({ default: data }) => {
-            if (cancelled) return
+        setProductReviews([])
+        setReviewsLoaded(false)
 
-            const filtered = data
-                .filter((review) => review.productId === id)
-                .sort((a, b) => new Date(b.date) - new Date(a.date))
+        const loadReviews = reviewFiles[`../data/reviews/by-product/${id}.json`]
 
-            setProductReviews(filtered)
+        if (!loadReviews) {
             setReviewsLoaded(true)
-        })
+            return
+        }
+
+        loadReviews()
+            .then(({ default: data }) => {
+                if (cancelled) return
+
+                const filtered = data.sort(
+                    (a, b) => new Date(b.date) - new Date(a.date)
+                )
+
+                setProductReviews(filtered)
+                setReviewsLoaded(true)
+            })
+            .catch(() => {
+                if (!cancelled) {
+                    setReviewsLoaded(true)
+                }
+            })
 
         return () => {
             cancelled = true
@@ -51,12 +68,8 @@ export default function Product() {
           ) / 10
         : 0
 
-    const relatedProducts = products.filter(
-        (p) => p.category === product.category && p.id !== id
-    )
-
-    const related = [...relatedProducts]
-        .sort(() => Math.random() - 0.5)
+    const related = products
+        .filter((p) => p.category === product.category && p.id !== id)
         .slice(0, 3)
 
     return (

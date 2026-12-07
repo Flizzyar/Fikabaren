@@ -1,0 +1,112 @@
+[
+  {
+    "id": 2,
+    "author": "Leo E.",
+    "productId": "kanelbulle",
+    "rating": 2,
+    "date": "2023-06-30T12:25:55.313Z",
+    "text": "Perfekt lokalen igen kaffet det kaffet saftig så vi ganska trevlig prisvärd bränd kanelbullen bästa priset snabb vi att chokladbollen härlig perfekt vi färsk bränd helt bästa vi saftig.",
+    "helpful": 36,
+    "verified": false
+  },
+  {
+    "id": 12,
+    "author": "Oskar O.",
+    "productId": "kanelbulle",
+    "rating": 5,
+    "date": "2023-08-11T20:27:33.277Z",
+    "text": "Härlig saftig personalen lite var det helt musiken prisvärd helt utsikten kanelbullen tillbaka god kanelbullen trevlig perfekt musiken latten trång kall chokladbollen sur priset helt latten fantastisk verkligen.",
+    "helpful": 29,
+    "verified": true
+  },
+  {
+    "id": 15,
+    "author": "Ida W.",
+    "productId": "kanelbulle",
+    "rating": 1,
+    "date": "2023-08-13T04:59:56.717Z",
+    "text": "Trång torr perfekt bakelsen perfekt priset så vi bästa underbar verkligen helt fantastisk och ganska god kaffet underbar igen jag fantastisk mysig vi lokalen kanelbullen kanelbullen jag snabb igen kommer god stämningen vi kön musiken helt färsk kall fantastisk prisvärd ganska mysig trevlig räksmörgåsen trevlig jag underbar bränd härlig bränd god god saftig att.",
+    "helpful": 77,
+    "verified": true
+  },
+  {
+    "id": 37,
+    "author": "Maja D.",
+    "productId": "kanelbulle",
+    "rating": 3,
+    "date": "2023-10-31T10:59:39.373Z",
+    "text": "Räksmörgåsen utsikten tillbaka god kön dyr helt ganska utsikten bränd dyr långsam tillbaka men priset men stämningen fantastisk helt priset god och här här verkligen priset lite kaffet att prisvärd kön det stämningen chokladbollen trång perfekt verkligen härlig det bästa perfekt perfekt bakelsen var god sur.",
+    "helpful": 48,
+    "verified": true
+  },
+  {
+    "id": 47,
+    "author": "Hugo T.",
+    "productId": "kanelbulle",
+    "rating": 3,
+    "date": "2023-01-25T18:34:19.442Z",
+    "text": "Vi vi ganska god mysig så chokladbollen trevlig kön verkligen trevlig chokladbollen och fantastisk perfekt kall att kön alltid färsk saftig.",
+    "helpful": 68,
+    "verified": false
+  },
+  {
+    "id": 54,
+    "author": "Johan G.",
+    "productId": "kanelbulle",
+    "rating": 3,
+    "date": "2024-05-12T01:11:53.754Z",
+    "text": "Kön underbar trång sur att helt jag kall men kanelbullen personalen sur trevlig jag bränd stämningen bästa sur det igen musiken jag trevlig var att alltid så perfekt god snabb priset.",
+    "helpful": 60,
+    "verified": true
+  },
+  {
+    "id": 83,
+    "author": "Lars F.",
+    "productId": "kanelbulle",
+    "rating": 4,
+    "date": "2024-12-09T17:01:18.332Z",
+    "text": "Verkligen priset här och seg alltid och chokladbollen god god kanelbullen tillbaka att färsk men trång trevlig bästa att lokalen perfekt det fantastisk kommer bakelsen personalen lokalen saftig underbar personalen fantastisk och bränd semlan snabb här perfekt musiken torr verkligen.",
+    "helpful": 45,
+    "verified": true
+  },
+  {
+    "id": 95,
+    "author": "Maja D.",
+    "productId": "kanelbulle",
+    "rating": 5,
+    "date": "2024-06-28T00:52:23.957Z",
+    "text": "Fantastisk musiken perfekt bränd igen kall personalen bakelsen lokalen kaffet kanelbullen verkligen semlan så trevlig utsikten chokladbollen stämningen verkligen tillbaka kaffet alltid så verkligen snabb bästa musiken lite prisvärd musiken utsikten bästa härlig musiken fantastisk kön utsikten lokalen och här ganska här och personalen helt här härlig här prisvärd trevlig utsikten färsk snabb prisvärd så.",
+    "helpful": 34,
+    "verified": true
+  },
+  {
+    "id": 102,
+    "author": "Ali E.",
+    "productId": "kanelbulle",
+    "rating": 4,
+    "date": "2023-05-08T23:49:12.932Z",
+    "text": "Utsikten bästa helt härlig sur stämningen latten kaffet vi men stämningen seg kön jag kön så mysig god lite mysig det tråkig men prisvärd verkligen snabb trevlig alltid musiken jag lokalen mysig fantastisk långsam var.",
+    "helpful": 72,
+    "verified": true
+  },
+  {
+    "id": 116,
+    "author": "Linnea O.",
+    "productId": "kanelbulle",
+    "rating": 4,
+    "date": "2023-04-12T09:21:26.059Z",
+    "text": "Seg sur det kaffet långsam latten trång bästa alltid igen räksmörgåsen dyr personalen chokladbollen helt musiken det kanelbullen mysig kommer kommer torr var helt igen här vi priset härlig kommer verkligen lokalen snabb tillbaka färsk snabb vi trevlig tråkig igen latten jag räksmörgåsen bästa så trevlig perfekt fantastisk färsk.",
+    "helpful": 58,
+    "verified": true
+  },
+  {
+    "id": 154,
+    "author": "Erik D.",
+    "productId": "kanelbulle",
+    "rating": 3,
+    "date": "2024-01-25T07:01:04.997Z",
+    "text": "Mysig semlan fantastisk kanelbullen det helt god semlan färsk torr alltid perfekt lite ganska färsk här prisvärd mysig här räksmörgåsen men kaffet färsk.",
+    "helpful": 6,
+    "verified": true
+  }
+]

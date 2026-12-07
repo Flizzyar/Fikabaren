@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import ProductCard from '../components/ProductCard'
 import products, { categories } from '../data/products'
 
@@ -13,34 +13,38 @@ export default function Menu() {
         return () => clearTimeout(timeout)
     }, [input])
 
-    let filtered = products.filter(
-        (p) =>
-            (category === 'alla' || p.category === category) &&
-            (p.name.toLowerCase().includes(query.toLowerCase()) ||
-                p.description.toLowerCase().includes(query.toLowerCase()))
-    )
-
-    if (sort === 'price-asc') {
-        filtered = [...filtered].sort((a, b) => a.price - b.price)
-    }
-
-    if (sort === 'price-desc') {
-        filtered = [...filtered].sort((a, b) => b.price - a.price)
-    }
-
-    if (sort === 'popular') {
-        filtered = [...filtered].sort(
-            (a, b) => Number(b.popular) - Number(a.popular)
+    const { filtered, grouped } = useMemo(() => {
+        let result = products.filter(
+            (p) =>
+                (category === 'alla' || p.category === category) &&
+                (p.name.toLowerCase().includes(query.toLowerCase()) ||
+                    p.description.toLowerCase().includes(query.toLowerCase()))
         )
-    }
 
-    const grouped = filtered.reduce((groups, product) => {
-        if (!groups[product.category]) {
-            groups[product.category] = []
+        if (sort === 'price-asc') {
+            result = [...result].sort((a, b) => a.price - b.price)
         }
-        groups[product.category].push(product)
-        return groups
-    }, {})
+
+        if (sort === 'price-desc') {
+            result = [...result].sort((a, b) => b.price - a.price)
+        }
+
+        if (sort === 'popular') {
+            result = [...result].sort(
+                (a, b) => Number(b.popular) - Number(a.popular)
+            )
+        }
+
+        const groups = result.reduce((groups, product) => {
+            if (!groups[product.category]) {
+                groups[product.category] = []
+            }
+            groups[product.category].push(product)
+            return groups
+        }, {})
+
+        return { filtered: result, grouped: groups }
+    }, [query, category, sort])
 
     return (
         <div className="page">

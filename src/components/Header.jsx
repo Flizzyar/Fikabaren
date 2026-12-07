@@ -43,9 +43,12 @@ export default function Header() {
                             <span className="cart-count">{count}</span>
                         )}
                     </Link>
+
                     <button
                         className="menu-toggle"
-                        onClick={() => setOpen(!open)}
+                        aria-label={open ? 'Stäng meny' : 'Öppna meny'}
+                        aria-expanded={open}
+                        onClick={() => setOpen((prev) => !prev)}
                     >
                         <Icon name={open ? 'X' : 'Menu'} size={24} />
                     </button>
