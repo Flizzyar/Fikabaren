@@ -26,7 +26,14 @@ export default function About() {
     return (
         <div className="page">
             <div className="page-title">Om Fikabaren</div>
-            <img src="/images/about/interior.webp" className="about-hero" />
+            <img
+                src="/images/about/interior.webp"
+                alt="Interiören på Fikabaren"
+                className="about-hero"
+                width="1200"
+                height="800"
+                loading="eager"
+            />
 
             <div className="about-text">
                 <p>
@@ -78,7 +85,13 @@ export default function About() {
             <div className="team">
                 {team.map((m) => (
                     <div key={m.name} className="team-member">
-                        <img src={m.image} />
+                        <img
+                            src={m.image}
+                            alt={m.name}
+                            width="1000"
+                            height="1000"
+                            loading="lazy"
+                        />
                         <div className="team-name">{m.name}</div>
                         <div className="muted">{m.role}</div>
                     </div>
