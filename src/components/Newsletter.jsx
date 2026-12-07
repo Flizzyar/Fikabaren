@@ -4,27 +4,40 @@ export default function Newsletter() {
     const [email, setEmail] = useState('')
     const [done, setDone] = useState(false)
 
+    const handleSubmit = (e) => {
+        e.preventDefault()
+
+        if (email.trim()) {
+            setDone(true)
+        }
+    }
+
     return (
-        <div className="newsletter">
-            <h4>Få veckans bakverk i inkorgen</h4>
+        <section className="newsletter" aria-labelledby="newsletter-title">
+            <h2 id="newsletter-title">Få veckans bakverk i inkorgen</h2>
+
             {done ? (
-                <p>Tack! Vi hör av oss snart.</p>
+                <p role="status">Tack! Vi hör av oss snart.</p>
             ) : (
-                <div className="newsletter-form">
+                <form className="newsletter-form" onSubmit={handleSubmit}>
+                    <label htmlFor="newsletter-email">Din e-postadress</label>
+
                     <input
-                        tabIndex={1}
+                        id="newsletter-email"
+                        type="email"
+                        name="email"
+                        autoComplete="email"
                         placeholder="Din e-postadress"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
+                        required
                     />
-                    <div
-                        className="btn btn-primary"
-                        onClick={() => email && setDone(true)}
-                    >
+
+                    <button type="submit" className="btn btn-primary">
                         Prenumerera
-                    </div>
-                </div>
+                    </button>
+                </form>
             )}
-        </div>
+        </section>
     )
 }

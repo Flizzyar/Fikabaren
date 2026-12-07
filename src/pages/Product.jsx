@@ -36,10 +36,10 @@ export default function Product() {
 
     if (!product) {
         return (
-            <div className="page">
-                <div className="page-title">Produkten hittades inte</div>
+            <main className="page">
+                <h1 className="page-title">Produkten hittades inte</h1>
                 <Link to="/meny">Tillbaka till menyn</Link>
-            </div>
+            </main>
         )
     }
 
@@ -65,7 +65,7 @@ export default function Product() {
                 <Icon name="ArrowLeft" size={16} /> Tillbaka
             </Link>
 
-            <div className="product">
+            <article className="product">
                 <img
                     src={product.image}
                     alt={product.name}
@@ -76,12 +76,16 @@ export default function Product() {
                 />
 
                 <div className="product-info">
-                    <div className="page-title">{product.name}</div>
+                    <h1 className="page-title">{product.name}</h1>
+
                     <div className="muted">
-                        {categories[product.category]} · ★ {avg} (
+                        {categories[product.category]} ·
+                        <span className="sr-only"> Betyg: </span>★ {avg} (
                         {productReviews.length} omdömen)
                     </div>
+
                     <p className="product-desc">{product.description}</p>
+
                     <div className="price big">
                         {formatPrice(product.price)}
                     </div>
@@ -92,34 +96,39 @@ export default function Product() {
                         </p>
                     )}
 
-                    <div
+                    <button
+                        type="button"
                         className="btn btn-primary"
                         onClick={() => add(product.id)}
                     >
-                        <Icon name="ShoppingBag" size={18} /> Lägg i varukorgen
-                    </div>
+                        <Icon name="ShoppingBag" size={18} />
+                        Lägg i varukorgen
+                    </button>
                 </div>
-            </div>
+            </article>
 
             {related.length > 0 && (
-                <div className="section">
-                    <h5>Du kanske också gillar</h5>
+                <section className="section">
+                    <h2>Du kanske också gillar</h2>
                     <div className="grid">
                         {related.map((p) => (
                             <ProductCard key={p.id} product={p} />
                         ))}
                     </div>
-                </div>
+                </section>
             )}
 
-            <div className="section">
-                <h5>Omdömen</h5>
+            <section className="section">
+                <h2>Omdömen</h2>
+
                 {reviewsLoaded ? (
                     <ReviewList reviews={productReviews.slice(0, 5)} />
                 ) : (
-                    <p className="muted">Laddar omdömen...</p>
+                    <p className="muted" role="status">
+                        Laddar omdömen...
+                    </p>
                 )}
-            </div>
+            </section>
         </div>
     )
 }

@@ -12,14 +12,23 @@ export default function PromoBanner() {
     if (!visible) return null
 
     return (
-        <div className="promo animate__animated animate__fadeInDown">
-            <span>
+        <aside
+            className="promo animate__animated animate__fadeInDown"
+            aria-label="Veckans erbjudande"
+        >
+            <p>
                 ☕ Veckans erbjudande: Kaffe + kanelbulle för 59 kr! Gäller
                 t.o.m. söndag.
-            </span>
-            <span className="promo-close" onClick={() => setVisible(false)}>
-                ✕
-            </span>
-        </div>
+            </p>
+
+            <button
+                type="button"
+                className="promo-close"
+                onClick={() => setVisible(false)}
+                aria-label="Stäng erbjudandet"
+            >
+                <span aria-hidden="true">✕</span>
+            </button>
+        </aside>
     )
 }

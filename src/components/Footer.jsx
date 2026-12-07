@@ -4,17 +4,22 @@ import Icon from './Icon'
 
 export default function Footer() {
     return (
-        <div className="footer">
+        <footer className="footer">
             <div className="footer-grid">
-                <div>
-                    <div className="footer-title">Fikabaren</div>
+                <section aria-labelledby="footer-about">
+                    <h2 className="footer-title" id="footer-about">
+                        Fikabaren
+                    </h2>
                     <p className="muted">
                         Hantverksbageri och kafé sedan 1998. Vi bakar allt från
                         grunden, varje dag.
                     </p>
-                </div>
-                <div>
-                    <div className="footer-title">Öppettider</div>
+                </section>
+
+                <section aria-labelledby="footer-hours">
+                    <h2 className="footer-title" id="footer-hours">
+                        Öppettider
+                    </h2>
                     <p className="muted">
                         Mån–fre 07–19
                         <br />
@@ -28,9 +33,12 @@ export default function Footer() {
                             <span className="closed">Stängt</span>
                         )}
                     </p>
-                </div>
-                <div>
-                    <div className="footer-title">Hitta hit</div>
+                </section>
+
+                <section aria-labelledby="footer-location">
+                    <h2 className="footer-title" id="footer-location">
+                        Hitta hit
+                    </h2>
                     <p className="muted">
                         Kanelgatan 12
                         <br />
@@ -39,25 +47,46 @@ export default function Footer() {
                     <Link to="/kontakt" className="muted">
                         Läs mer
                     </Link>
-                </div>
-                <div>
-                    <div className="footer-title">Följ oss</div>
-                    <div className="social">
-                        <a href="https://instagram.com" target="_blank">
+                </section>
+
+                <section aria-labelledby="footer-social">
+                    <h2 className="footer-title" id="footer-social">
+                        Följ oss
+                    </h2>
+                    <nav className="social" aria-label="Sociala medier">
+                        <a
+                            href="https://instagram.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Fikabaren på Instagram (öppnas i ny flik)"
+                        >
                             <Icon name="Camera" />
                         </a>
-                        <a href="https://facebook.com" target="_blank">
+
+                        <a
+                            href="https://facebook.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Fikabaren på Facebook (öppnas i ny flik)"
+                        >
                             <Icon name="Users" />
                         </a>
-                        <a href="https://x.com" target="_blank">
+
+                        <a
+                            href="https://x.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Fikabaren på X (öppnas i ny flik)"
+                        >
                             <Icon name="AtSign" />
                         </a>
-                    </div>
-                </div>
+                    </nav>
+                </section>
             </div>
+
             <p className="copyright">
                 © {new Date().getFullYear()} Fikabaren AB
             </p>
-        </div>
+        </footer>
     )
 }

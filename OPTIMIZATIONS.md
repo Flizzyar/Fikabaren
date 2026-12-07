@@ -257,17 +257,92 @@ Dokumentera:
 - Förbättringar av typsnittsladdning.
 - Eventuella onödiga fontförfrågningar som tagits bort.
 
-## 8. Tillgänglighetsförbättringar
+## 8. Tillgänglighet
 
-_To be completed._
+Arbetet med tillgänglighet har fokuserat på semantisk HTML, tangentbordsnavigering, synliga fokusmarkeringar, formulär, tillgängliga namn och färgkontrast.
 
-Dokumentera:
+### Semantisk HTML och struktur
 
-- Förbättringar av semantisk HTML.
-- Alt-attribut för bilder.
-- Tangentbordsnavigering.
-- Fokusmarkeringar.
-- Formuläretiketter och tillgängliga kontroller.
+HTML-strukturen förbättrades för att göra webbplatsen lättare att förstå och navigera med hjälpmedel.
+
+- Semantiska element som `header`, `nav`, `main`, `footer`, `section` och `article` används där de passar.
+- Sidornas rubriker har strukturerats med tydligare rubriknivåer.
+- Bilder med innehåll har beskrivande alt-texter. Dekorativa bilder har tom alt-text.
+- Webbplatsens språk har angetts till svenska (`lang="sv"`).
+- Begränsningar som hindrade användaren från att zooma har tagits bort.
+
+### Tangentbordsnavigering och fokus
+
+Interaktiva element har förbättrats för att fungera med tangentbord.
+
+- Klickbara `div`- och `span`-element har ersatts med semantiska knappar eller länkar där det behövts.
+- Tangentbordsnavigering med Tab och Shift + Tab har testats manuellt.
+- Fokusmarkeringar har gjorts tydligare med `:focus-visible`.
+- Ett problem upptäcktes där fokusmarkeringen i footern hade samma färg som bakgrunden och därför var svår att se.
+- Problemet åtgärdades genom att ge länkarna i footern en vit fokusmarkering med tydlig kontrast mot den bruna bakgrunden.
+- Mobilmenyn och andra interaktiva kontroller har fått tydligare tillgängliga tillstånd.
+
+### Formulär och tillgängliga namn
+
+Formulär och knappar har förbättrats för att fungera bättre med hjälpmedel.
+
+- Formulärfält har fått kopplade etiketter (`label`).
+- Unika ID:n har lagts till för formulärfält.
+- E-postfält använder rätt inmatningstyp.
+- Knappar och ikonlänkar har fått beskrivande tillgängliga namn med exempelvis `aria-label`.
+- Dynamiska bekräftelsemeddelanden använder `role="status"`.
+- Produktlänkar har fått unika beskrivningar så att det blir tydligare vilken produkt länken leder till.
+
+### Färgkontrast
+
+Färgkombinationerna i projektets CSS har granskats med en kontrastkontroll enligt WCAG 2.1 AA.
+
+För normal text är riktvärdet minst 4,5:1.
+
+| Text och bakgrund      | Kontrast | Resultat         |
+| ---------------------- | -------: | ---------------- |
+| `#4a3b30` på `#f8f1e7` |   9,56:1 | Godkänd          |
+| `#75685b` på `#f8f1e7` |   4,82:1 | Godkänd          |
+| `#75685b` på `#fffdf9` |   5,32:1 | Godkänd          |
+| `#80552f` på `#f8f1e7` |   5,75:1 | Godkänd          |
+| `#fffdf9` på `#8a4f27` |   6,40:1 | Godkänd          |
+| `#f0dfce` på `#6b4226` |   6,64:1 | Godkänd          |
+| `#75685b` på `#efe3d0` |   4,26:1 | Under riktvärdet |
+
+Den sista kombinationen klarar inte riktvärdet för normal text. Den används dock inte i gränssnittet och därför behövdes ingen CSS-ändring.
+
+### Axe DevTools – Automatisk tillgänglighetskontroll
+
+Axe DevTools användes för att testa fem sidor:
+
+- Startsidan (`/`)
+- Menyn (`/meny`)
+- Produktsidan (`/meny/cafe-latte`)
+- Kontaktsidan (`/kontakt`)
+- Varukorgen (`/varukorg`)
+
+**Resultat för samtliga fem sidor:**
+
+| Typ av problem      | Antal |
+| ------------------- | ----: |
+| Automatiska problem |     0 |
+| Critical            |     0 |
+| Serious             |     0 |
+| Moderate            |     0 |
+| Minor               |     0 |
+| Totalt              |     0 |
+
+Axe DevTools rapporterade inga automatiskt upptäckbara tillgänglighetsproblem på någon av de testade sidorna enligt WCAG 2.1 AA.
+
+### Slutsats
+
+Tillgänglighetsarbetet har förbättrat webbplatsens semantiska struktur, tangentbordsnavigering, fokusmarkeringar, formulär och färgkontrast.
+
+De manuella testerna bekräftade att tangentbordsnavigeringen fungerar och att fokusmarkeringarna är synliga, även i footern efter att problemet där åtgärdats.
+
+Axe DevTools rapporterade noll automatiska problem på samtliga fem testade sidor.
+
+Automatiska verktyg kompletterar manuella tester men kan inte upptäcka alla tillgänglighetsproblem. Därför har både automatiska och manuella kontroller använts.
 
 ## 9. Tester och resultat
 
@@ -280,12 +355,10 @@ Dokumentera:
 - JavaScript-bundlens storlek jämfördes före och efter optimering.
 - Lazy loading av sidor och recensioner verifierades genom produktionsbygget.
 - Automatisk generering av startsidedata testades genom `prebuild`.
-
-### Kvarstående tester
-
-- Lighthouse-resultat för prestanda efter JavaScript-optimeringarna.
-- Tillgänglighetstester.
-- Kontroll av tangentbordsnavigering och fokusmarkeringar.
+- Färgkontrasterna kontrollerades mot WCAG 2.1 AA.
+- Axe DevTools kördes på startsidan, menyn, produktsidan, kontaktsidan och varukorgen. Samtliga sidor fick 0 automatiska problem.
+- Manuell kontroll av tangentbordsnavigering med Tab och Shift + Tab genomfördes.
+- Fokusmarkeringarna kontrollerades och förbättrades, bland annat i footern där fokusmarkeringen tidigare hade för låg synlighet.
 
 ## 10. Sammanfattning
 
@@ -299,4 +372,6 @@ Recensionsdata laddas nu separat när den behövs, och startsidans favoritproduk
 
 Produktionsbygget har genomförts utan fel efter ändringarna.
 
-Ytterligare tester av prestanda och tillgänglighet återstår.
+Tillgängligheten har förbättrats genom semantisk HTML, tydligare fokusmarkeringar, förbättrade formulär och beskrivande tillgängliga namn för interaktiva element. Färgkontrasterna har granskats och axe DevTools rapporterade 0 automatiska problem på samtliga fem testade sidor. Manuell tangentbordstestning med Tab och Shift + Tab har också genomförts.
+
+Ytterligare prestandatester med Lighthouse återstår.
