@@ -61,10 +61,10 @@ export default function Header() {
                     <button
                         type="button"
                         className="menu-toggle"
-                        onClick={() => setOpen(!open)}
                         aria-label={open ? 'Stäng menyn' : 'Öppna menyn'}
                         aria-expanded={open}
                         aria-controls="main-navigation"
+                        onClick={() => setOpen((prev) => !prev)}
                     >
                         <Icon
                             name={open ? 'X' : 'Menu'}

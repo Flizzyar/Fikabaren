@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Hero from '../components/Hero'
 import ProductCard from '../components/ProductCard'
@@ -8,17 +7,7 @@ import products from '../data/products'
 import homeData from '../data/home-data.json'
 
 export default function Home() {
-    const [shownReviews, setShownReviews] = useState([])
-
     const favorites = homeData.favorites
-
-    useEffect(() => {
-        const timeout = setTimeout(() => {
-            setShownReviews(homeData.latestReviews)
-        }, 900)
-
-        return () => clearTimeout(timeout)
-    }, [])
 
     return (
         <div>
@@ -90,7 +79,7 @@ export default function Home() {
 
             <section className="section" aria-labelledby="reviews-title">
                 <h2 id="reviews-title">Det här säger våra gäster</h2>
-                <ReviewList reviews={shownReviews} />
+                <ReviewList reviews={homeData.latestReviews} />
             </section>
 
             <section className="section">

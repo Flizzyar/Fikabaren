@@ -3,15 +3,21 @@ import { Link } from 'react-router-dom'
 export default function Hero() {
     return (
         <section className="hero" aria-labelledby="hero-title">
-            <img
-                src="/images/hero.webp"
-                alt=""
-                className="hero-image"
-                width="2559"
-                height="1564"
-                loading="eager"
-                fetchPriority="high"
-            />
+            <picture>
+                <source
+                    media="(max-width: 800px)"
+                    srcSet="/images/hero-mobile.webp"
+                />
+                <img
+                    src="/images/hero.webp"
+                    alt=""
+                    className="hero-image"
+                    width="2559"
+                    height="1564"
+                    loading="eager"
+                    fetchPriority="high"
+                />
+            </picture>
 
             <div className="hero-overlay">
                 <h1

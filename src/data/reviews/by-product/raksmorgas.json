@@ -1,0 +1,102 @@
+[
+  {
+    "id": 13,
+    "author": "Lars I.",
+    "productId": "raksmorgas",
+    "rating": 2,
+    "date": "2023-07-27T20:37:24.170Z",
+    "text": "Kommer och god men kaffet men vi räksmörgåsen vi långsam bästa mysig härlig kaffet alltid priset semlan här tillbaka mysig kaffet var vi bakelsen var så perfekt utsikten bakelsen utsikten snabb semlan prisvärd underbar var latten och mysig men tillbaka musiken räksmörgåsen kanelbullen seg seg det mysig var saftig trevlig verkligen var bästa kanelbullen så helt helt långsam.",
+    "helpful": 53,
+    "verified": false
+  },
+  {
+    "id": 30,
+    "author": "Linnea P.",
+    "productId": "raksmorgas",
+    "rating": 4,
+    "date": "2024-10-07T22:49:29.219Z",
+    "text": "Var tillbaka helt jag räksmörgåsen ganska verkligen latten ganska och priset helt semlan mysig dyr underbar det men underbar prisvärd bakelsen saftig lite utsikten latten latten snabb priset ganska priset lokalen bränd trevlig vi torr fantastisk god kaffet perfekt seg fantastisk bakelsen fantastisk chokladbollen musiken semlan god prisvärd musiken.",
+    "helpful": 3,
+    "verified": true
+  },
+  {
+    "id": 32,
+    "author": "Ebba V.",
+    "productId": "raksmorgas",
+    "rating": 3,
+    "date": "2025-02-04T13:44:28.139Z",
+    "text": "Saftig bästa saftig god underbar god verkligen kanelbullen kommer här trevlig lokalen mysig det vi och bränd härlig fantastisk torr kall god tråkig latten underbar torr kön musiken vi färsk kommer vi kön härlig perfekt lite kommer och färsk kaffet prisvärd perfekt tråkig färsk kommer här sur chokladbollen här snabb fantastisk chokladbollen och härlig ganska kaffet så.",
+    "helpful": 62,
+    "verified": true
+  },
+  {
+    "id": 99,
+    "author": "Nils M.",
+    "productId": "raksmorgas",
+    "rating": 1,
+    "date": "2024-12-14T00:58:29.253Z",
+    "text": "Kaffet vi kön härlig seg men personalen det verkligen vi stämningen tillbaka utsikten musiken perfekt trång här saftig god prisvärd härlig härlig kön mysig lokalen musiken lite var chokladbollen verkligen fantastisk tillbaka tillbaka färsk kommer igen semlan kall kall igen underbar kanelbullen färsk god musiken tillbaka men snabb saftig kommer och härlig.",
+    "helpful": 36,
+    "verified": false
+  },
+  {
+    "id": 100,
+    "author": "Johan V.",
+    "productId": "raksmorgas",
+    "rating": 4,
+    "date": "2023-12-29T06:58:50.236Z",
+    "text": "Färsk perfekt latten och utsikten prisvärd latten utsikten men god trevlig trevlig alltid lokalen chokladbollen bakelsen snabb men god verkligen kanelbullen stämningen kaffet torr priset att.",
+    "helpful": 22,
+    "verified": true
+  },
+  {
+    "id": 106,
+    "author": "Linnea J.",
+    "productId": "raksmorgas",
+    "rating": 4,
+    "date": "2023-10-10T07:50:06.134Z",
+    "text": "Prisvärd saftig snabb färsk bästa musiken chokladbollen kön lokalen utsikten latten latten igen jag lite kaffet var underbar god färsk ganska härlig härlig prisvärd jag lite var att kommer tråkig musiken musiken så räksmörgåsen ganska kanelbullen prisvärd var igen färsk härlig.",
+    "helpful": 43,
+    "verified": false
+  },
+  {
+    "id": 110,
+    "author": "Linnea P.",
+    "productId": "raksmorgas",
+    "rating": 2,
+    "date": "2024-02-27T07:05:37.280Z",
+    "text": "Bakelsen underbar lite fantastisk var semlan utsikten tillbaka trevlig prisvärd semlan färsk kaffet fantastisk räksmörgåsen perfekt semlan tillbaka mysig vi att torr härlig seg verkligen lite kanelbullen och.",
+    "helpful": 64,
+    "verified": true
+  },
+  {
+    "id": 114,
+    "author": "Oskar J.",
+    "productId": "raksmorgas",
+    "rating": 5,
+    "date": "2025-06-15T22:09:43.731Z",
+    "text": "Underbar priset lokalen prisvärd mysig kön perfekt verkligen kön snabb bränd härlig här var trång räksmörgåsen och och men trång kön priset mysig underbar tillbaka alltid torr jag kaffet priset här att jag latten personalen.",
+    "helpful": 53,
+    "verified": false
+  },
+  {
+    "id": 120,
+    "author": "Oskar W.",
+    "productId": "raksmorgas",
+    "rating": 1,
+    "date": "2024-11-07T18:50:35.880Z",
+    "text": "Stämningen att priset helt trång här att chokladbollen härlig mysig torr personalen priset snabb underbar bästa snabb bakelsen men kanelbullen helt tråkig helt lokalen igen underbar kön kommer personalen så var att och verkligen trång stämningen räksmörgåsen semlan så färsk helt utsikten härlig tråkig prisvärd priset.",
+    "helpful": 66,
+    "verified": true
+  },
+  {
+    "id": 128,
+    "author": "Wilma M.",
+    "productId": "raksmorgas",
+    "rating": 1,
+    "date": "2023-12-21T05:05:02.721Z",
+    "text": "Mysig kall stämningen vi personalen kall ganska utsikten jag mysig och igen kanelbullen härlig trång god jag bränd mysig musiken personalen var färsk färsk snabb utsikten kaffet musiken vi dyr trevlig seg var alltid här och igen ganska kanelbullen att torr chokladbollen fantastisk alltid musiken färsk tillbaka.",
+    "helpful": 11,
+    "verified": true
+  }
+]
