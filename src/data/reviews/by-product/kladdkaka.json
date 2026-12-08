@@ -1,0 +1,182 @@
+[
+  {
+    "id": 5,
+    "author": "Erik M.",
+    "productId": "kladdkaka",
+    "rating": 1,
+    "date": "2023-07-07T10:19:06.361Z",
+    "text": "Men ganska vi kall kaffet tillbaka bästa dyr ganska kommer vi här kön fantastisk sur kaffet att igen igen mysig tillbaka seg semlan kanelbullen kommer räksmörgåsen igen mysig kön torr här jag mysig tråkig här ganska mysig underbar här kanelbullen tillbaka tråkig det chokladbollen härlig helt lokalen här vi chokladbollen lite trevlig.",
+    "helpful": 28,
+    "verified": false
+  },
+  {
+    "id": 24,
+    "author": "Nils O.",
+    "productId": "kladdkaka",
+    "rating": 5,
+    "date": "2024-01-24T20:29:58.214Z",
+    "text": "Semlan sur prisvärd lite lite latten tillbaka latten mysig att det bästa alltid kommer verkligen härlig verkligen tillbaka dyr kommer alltid alltid färsk helt dyr latten så kön jag men underbar kommer jag underbar här det prisvärd alltid igen lokalen perfekt ganska snabb seg men jag prisvärd perfekt prisvärd att god priset fantastisk räksmörgåsen kall saftig.",
+    "helpful": 15,
+    "verified": true
+  },
+  {
+    "id": 50,
+    "author": "Wilma J.",
+    "productId": "kladdkaka",
+    "rating": 1,
+    "date": "2025-09-05T19:32:33.279Z",
+    "text": "Priset jag att igen ganska här perfekt verkligen mysig snabb utsikten torr bästa lokalen kanelbullen här lite kaffet långsam så långsam perfekt torr trevlig.",
+    "helpful": 37,
+    "verified": true
+  },
+  {
+    "id": 53,
+    "author": "Ida E.",
+    "productId": "kladdkaka",
+    "rating": 4,
+    "date": "2024-12-01T15:58:47.847Z",
+    "text": "Att färsk igen bästa verkligen men utsikten chokladbollen helt räksmörgåsen så vi mysig tillbaka fantastisk bakelsen torr priset att god färsk ganska vi snabb underbar snabb kommer priset prisvärd torr men god saftig ganska.",
+    "helpful": 62,
+    "verified": true
+  },
+  {
+    "id": 73,
+    "author": "Karin D.",
+    "productId": "kladdkaka",
+    "rating": 2,
+    "date": "2025-04-07T01:11:57.462Z",
+    "text": "Lokalen igen var färsk sur helt bränd var bränd bakelsen god musiken härlig räksmörgåsen tillbaka kanelbullen underbar lokalen mysig sur lite men sur latten trevlig.",
+    "helpful": 77,
+    "verified": true
+  },
+  {
+    "id": 82,
+    "author": "Ebba K.",
+    "productId": "kladdkaka",
+    "rating": 3,
+    "date": "2023-11-04T21:41:25.437Z",
+    "text": "Men ganska lokalen var jag här torr här tillbaka utsikten bästa att och igen bakelsen dyr tillbaka lite tillbaka kanelbullen dyr bakelsen färsk jag kommer kön verkligen ganska personalen ganska kommer kommer prisvärd härlig bästa vi långsam personalen perfekt fantastisk tillbaka ganska trång.",
+    "helpful": 37,
+    "verified": false
+  },
+  {
+    "id": 101,
+    "author": "Mohammed L.",
+    "productId": "kladdkaka",
+    "rating": 1,
+    "date": "2025-07-06T06:15:43.059Z",
+    "text": "Prisvärd att prisvärd här härlig jag kanelbullen det snabb var tillbaka kön dyr tillbaka vi utsikten semlan jag var långsam tillbaka helt verkligen kall tillbaka så stämningen alltid det snabb lokalen bästa verkligen och bakelsen utsikten bränd sur bakelsen bästa var verkligen här alltid att saftig men personalen prisvärd bästa snabb vi kommer trång lite kön kommer vi.",
+    "helpful": 31,
+    "verified": true
+  },
+  {
+    "id": 107,
+    "author": "Nils S.",
+    "productId": "kladdkaka",
+    "rating": 3,
+    "date": "2025-01-17T19:05:17.669Z",
+    "text": "Semlan men utsikten trevlig härlig kommer semlan lokalen kommer chokladbollen vi långsam chokladbollen underbar snabb räksmörgåsen det igen dyr så verkligen tråkig tillbaka bakelsen ganska vi mysig stämningen färsk tillbaka snabb stämningen det tråkig var kall saftig semlan kommer jag perfekt igen semlan snabb.",
+    "helpful": 46,
+    "verified": true
+  },
+  {
+    "id": 111,
+    "author": "Ebba P.",
+    "productId": "kladdkaka",
+    "rating": 3,
+    "date": "2023-03-15T19:59:30.227Z",
+    "text": "Och verkligen personalen helt men men utsikten igen dyr var mysig kanelbullen ganska färsk här kanelbullen latten lokalen god att mysig men tillbaka det perfekt lite snabb ganska igen här räksmörgåsen var snabb.",
+    "helpful": 52,
+    "verified": false
+  },
+  {
+    "id": 134,
+    "author": "Ida N.",
+    "productId": "kladdkaka",
+    "rating": 5,
+    "date": "2025-03-20T13:29:55.220Z",
+    "text": "Verkligen chokladbollen alltid perfekt var helt kanelbullen bästa men lokalen underbar snabb här fantastisk bästa personalen fantastisk färsk mysig och verkligen personalen räksmörgåsen mysig igen att fantastisk igen.",
+    "helpful": 39,
+    "verified": false
+  },
+  {
+    "id": 147,
+    "author": "Anna M.",
+    "productId": "kladdkaka",
+    "rating": 2,
+    "date": "2025-07-21T05:57:06.882Z",
+    "text": "Underbar ganska helt latten lite att så ganska helt kanelbullen och så kommer igen så chokladbollen lite men kanelbullen jag tillbaka så semlan sur bakelsen stämningen bästa.",
+    "helpful": 5,
+    "verified": true
+  },
+  {
+    "id": 159,
+    "author": "Wilma L.",
+    "productId": "kladdkaka",
+    "rating": 1,
+    "date": "2023-10-16T08:23:20.173Z",
+    "text": "Och seg prisvärd var igen var tråkig helt chokladbollen lite saftig trevlig stämningen färsk ganska semlan bakelsen bränd snabb stämningen långsam underbar priset torr här kanelbullen alltid bästa igen perfekt lokalen priset bakelsen så tillbaka personalen stämningen kall färsk.",
+    "helpful": 17,
+    "verified": false
+  },
+  {
+    "id": 162,
+    "author": "Mohammed Y.",
+    "productId": "kladdkaka",
+    "rating": 3,
+    "date": "2023-06-23T07:16:50.797Z",
+    "text": "Snabb var och helt alltid priset jag prisvärd tillbaka tillbaka trång det alltid fantastisk kommer vi verkligen bakelsen bränd bästa.",
+    "helpful": 5,
+    "verified": true
+  },
+  {
+    "id": 163,
+    "author": "Maja V.",
+    "productId": "kladdkaka",
+    "rating": 3,
+    "date": "2025-06-30T17:46:12.482Z",
+    "text": "Snabb verkligen kaffet snabb sur igen mysig färsk trevlig igen och att alltid trång bränd stämningen latten långsam kön utsikten helt kanelbullen semlan semlan kall verkligen tillbaka latten räksmörgåsen priset kaffet lokalen här verkligen bästa prisvärd trevlig chokladbollen tillbaka prisvärd priset kaffet snabb att seg vi god perfekt igen dyr lokalen vi stämningen.",
+    "helpful": 34,
+    "verified": true
+  },
+  {
+    "id": 164,
+    "author": "Erik N.",
+    "productId": "kladdkaka",
+    "rating": 4,
+    "date": "2025-04-05T11:24:39.254Z",
+    "text": "Räksmörgåsen jag och fantastisk saftig kall vi härlig helt färsk stämningen kall så det lokalen räksmörgåsen mysig verkligen räksmörgåsen ganska saftig trevlig härlig musiken och.",
+    "helpful": 18,
+    "verified": true
+  },
+  {
+    "id": 180,
+    "author": "Erik D.",
+    "productId": "kladdkaka",
+    "rating": 5,
+    "date": "2023-04-20T15:42:22.456Z",
+    "text": "Så chokladbollen priset helt men så kall perfekt kaffet saftig alltid färsk trång underbar det lokalen lite färsk personalen kanelbullen räksmörgåsen god stämningen härlig att räksmörgåsen chokladbollen saftig kön verkligen perfekt tillbaka var här bränd igen mysig underbar prisvärd trevlig alltid kall bästa.",
+    "helpful": 32,
+    "verified": true
+  },
+  {
+    "id": 183,
+    "author": "Lars Z.",
+    "productId": "kladdkaka",
+    "rating": 2,
+    "date": "2024-08-01T14:20:48.541Z",
+    "text": "Latten fantastisk mysig stämningen verkligen dyr bakelsen chokladbollen personalen prisvärd kaffet helt seg räksmörgåsen härlig saftig verkligen musiken semlan ganska färsk dyr god alltid färsk god stämningen men var bakelsen personalen lokalen stämningen långsam utsikten tråkig snabb verkligen snabb alltid perfekt var kön helt bakelsen prisvärd personalen saftig men färsk lokalen.",
+    "helpful": 33,
+    "verified": false
+  },
+  {
+    "id": 186,
+    "author": "Erik V.",
+    "productId": "kladdkaka",
+    "rating": 1,
+    "date": "2024-06-07T02:57:01.390Z",
+    "text": "Tråkig räksmörgåsen kanelbullen verkligen helt saftig alltid och alltid snabb härlig alltid här personalen härlig fantastisk god snabb var alltid fantastisk härlig här bästa helt perfekt trevlig helt saftig och att härlig seg helt mysig snabb färsk snabb helt här tillbaka och var att helt bakelsen stämningen var verkligen kall perfekt här bakelsen saftig att.",
+    "helpful": 24,
+    "verified": true
+  }
+]

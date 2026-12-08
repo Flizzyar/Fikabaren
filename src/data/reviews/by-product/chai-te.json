@@ -1,0 +1,102 @@
+[
+  {
+    "id": 22,
+    "author": "Maja G.",
+    "productId": "chai-te",
+    "rating": 1,
+    "date": "2024-12-24T03:52:12.030Z",
+    "text": "Semlan trevlig färsk och vi bästa fantastisk kaffet lokalen snabb verkligen här färsk men räksmörgåsen snabb fantastisk lite kaffet räksmörgåsen personalen.",
+    "helpful": 28,
+    "verified": true
+  },
+  {
+    "id": 38,
+    "author": "Johan N.",
+    "productId": "chai-te",
+    "rating": 2,
+    "date": "2024-07-25T14:00:35.815Z",
+    "text": "Tråkig härlig men lite snabb tillbaka räksmörgåsen att latten prisvärd färsk god prisvärd räksmörgåsen var kommer vi bakelsen och trevlig vi igen trevlig perfekt alltid färsk lokalen semlan vi men tråkig musiken semlan kommer semlan latten att alltid långsam så saftig vi trevlig chokladbollen att var bästa helt verkligen kommer långsam trång.",
+    "helpful": 44,
+    "verified": false
+  },
+  {
+    "id": 74,
+    "author": "Fatima L.",
+    "productId": "chai-te",
+    "rating": 4,
+    "date": "2024-05-07T14:20:10.308Z",
+    "text": "Vi ganska det vi kommer kanelbullen latten lite och här var tillbaka kaffet chokladbollen lokalen musiken prisvärd var och vi mysig kaffet det snabb verkligen igen kommer lite bakelsen kall stämningen stämningen trång underbar kanelbullen musiken bästa härlig helt saftig sur här kanelbullen så saftig och.",
+    "helpful": 2,
+    "verified": true
+  },
+  {
+    "id": 85,
+    "author": "Nils D.",
+    "productId": "chai-te",
+    "rating": 4,
+    "date": "2024-04-21T06:53:17.433Z",
+    "text": "Trevlig tråkig färsk räksmörgåsen lokalen god mysig ganska musiken tillbaka jag prisvärd så mysig räksmörgåsen här tråkig semlan tillbaka snabb här färsk.",
+    "helpful": 46,
+    "verified": true
+  },
+  {
+    "id": 86,
+    "author": "Linnea M.",
+    "productId": "chai-te",
+    "rating": 2,
+    "date": "2025-07-01T11:32:57.285Z",
+    "text": "Torr det latten helt att alltid trevlig prisvärd sur att mysig priset bästa det vi personalen tråkig lite semlan utsikten priset långsam bakelsen perfekt tråkig snabb bränd bakelsen bakelsen priset verkligen priset igen bränd färsk kanelbullen bränd lokalen.",
+    "helpful": 38,
+    "verified": true
+  },
+  {
+    "id": 117,
+    "author": "Anna F.",
+    "productId": "chai-te",
+    "rating": 4,
+    "date": "2024-10-27T09:13:22.880Z",
+    "text": "Lite så god vi bästa saftig alltid prisvärd trevlig personalen dyr perfekt sur prisvärd chokladbollen räksmörgåsen trång och och bakelsen färsk fantastisk helt fantastisk kommer seg tillbaka var latten så långsam mysig kall igen härlig ganska att härlig god ganska perfekt kaffet perfekt och här och sur perfekt saftig prisvärd.",
+    "helpful": 53,
+    "verified": true
+  },
+  {
+    "id": 122,
+    "author": "Fatima R.",
+    "productId": "chai-te",
+    "rating": 4,
+    "date": "2024-03-01T07:26:04.755Z",
+    "text": "Men stämningen lite prisvärd dyr kall bakelsen tråkig semlan vi kaffet så bakelsen var verkligen semlan bästa stämningen kommer jag härlig kaffet det mysig räksmörgåsen vi igen.",
+    "helpful": 4,
+    "verified": true
+  },
+  {
+    "id": 123,
+    "author": "Mohammed D.",
+    "productId": "chai-te",
+    "rating": 4,
+    "date": "2023-04-20T20:19:57.042Z",
+    "text": "Lokalen stämningen musiken färsk var god semlan mysig sur bakelsen färsk bränd kommer verkligen saftig bästa alltid ganska tråkig verkligen bakelsen prisvärd men alltid latten trevlig chokladbollen mysig.",
+    "helpful": 45,
+    "verified": true
+  },
+  {
+    "id": 124,
+    "author": "Linnea W.",
+    "productId": "chai-te",
+    "rating": 2,
+    "date": "2024-12-19T12:58:33.757Z",
+    "text": "Sur prisvärd bästa jag verkligen personalen färsk underbar bästa chokladbollen stämningen semlan kaffet fantastisk chokladbollen här trevlig verkligen lite helt jag alltid men saftig mysig mysig vi dyr underbar att priset perfekt trång igen underbar och igen musiken saftig tillbaka färsk.",
+    "helpful": 66,
+    "verified": false
+  },
+  {
+    "id": 152,
+    "author": "Oskar W.",
+    "productId": "chai-te",
+    "rating": 4,
+    "date": "2023-01-31T19:51:37.924Z",
+    "text": "Prisvärd lite härlig så jag perfekt färsk fantastisk kaffet mysig utsikten personalen snabb alltid härlig kommer verkligen igen var stämningen lite alltid färsk stämningen räksmörgåsen god chokladbollen bränd underbar men underbar underbar fantastisk ganska alltid snabb personalen kall kommer att mysig perfekt men det mysig jag härlig.",
+    "helpful": 63,
+    "verified": true
+  }
+]

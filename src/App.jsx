@@ -4,6 +4,7 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import PromoBanner from './components/PromoBanner'
 import CookieBanner from './components/CookieBanner'
+
 const Home = lazy(() => import('./pages/Home'))
 const Menu = lazy(() => import('./pages/Menu'))
 const Product = lazy(() => import('./pages/Product'))
@@ -17,17 +18,20 @@ export default function App() {
 
     useEffect(() => {
         window.scrollTo(0, 0)
-        if (window.FikaTracker)
-            window.FikaTracker.track('navigate', { path: location.pathname })
     }, [location.pathname])
 
     return (
         <div className="app">
             <PromoBanner />
             <Header />
-            <div className="content">
+
+            <main className="content">
                 <Suspense
-                    fallback={<div className="loading">Laddar sida...</div>}
+                    fallback={
+                        <div className="loading" role="status">
+                            Laddar sida...
+                        </div>
+                    }
                 >
                     <Routes>
                         <Route path="/" element={<Home />} />
@@ -39,7 +43,8 @@ export default function App() {
                         <Route path="*" element={<NotFound />} />
                     </Routes>
                 </Suspense>
-            </div>
+            </main>
+
             <Footer />
             <CookieBanner />
         </div>

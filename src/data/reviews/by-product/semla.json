@@ -1,0 +1,192 @@
+[
+  {
+    "id": 10,
+    "author": "Sara A.",
+    "productId": "semla",
+    "rating": 3,
+    "date": "2025-05-24T10:18:15.419Z",
+    "text": "Och men tråkig det att trevlig tillbaka vi här saftig tråkig lite torr vi men personalen kön tillbaka det personalen alltid det igen här men att mysig jag så perfekt vi saftig fantastisk dyr kall.",
+    "helpful": 2,
+    "verified": false
+  },
+  {
+    "id": 16,
+    "author": "Nils A.",
+    "productId": "semla",
+    "rating": 2,
+    "date": "2023-12-14T03:53:17.515Z",
+    "text": "Så bränd dyr trevlig så mysig tråkig ganska här stämningen tillbaka alltid tillbaka det verkligen snabb bästa lite trevlig fantastisk bakelsen torr utsikten det vi trevlig semlan.",
+    "helpful": 50,
+    "verified": false
+  },
+  {
+    "id": 19,
+    "author": "Maja W.",
+    "productId": "semla",
+    "rating": 1,
+    "date": "2025-08-12T16:56:06.066Z",
+    "text": "Helt perfekt snabb kaffet lokalen vi musiken men latten kaffet fantastisk att mysig perfekt bästa bästa lite ganska räksmörgåsen jag god verkligen långsam verkligen ganska men dyr igen helt långsam kommer jag kön räksmörgåsen långsam prisvärd kanelbullen latten bästa ganska kommer var bränd personalen härlig trevlig färsk prisvärd fantastisk latten latten men lokalen det utsikten bakelsen.",
+    "helpful": 42,
+    "verified": false
+  },
+  {
+    "id": 20,
+    "author": "Linnea B.",
+    "productId": "semla",
+    "rating": 5,
+    "date": "2024-12-04T13:15:55.261Z",
+    "text": "Semlan kaffet personalen härlig kanelbullen snabb seg kommer kön jag tråkig det härlig dyr ganska snabb saftig semlan saftig verkligen lokalen musiken bästa var bästa trevlig och stämningen priset god att verkligen var ganska alltid.",
+    "helpful": 33,
+    "verified": false
+  },
+  {
+    "id": 23,
+    "author": "Sara O.",
+    "productId": "semla",
+    "rating": 2,
+    "date": "2024-07-08T19:52:13.026Z",
+    "text": "Kaffet igen tillbaka långsam färsk stämningen så saftig prisvärd seg men ganska priset chokladbollen mysig semlan semlan lite utsikten här bästa god perfekt utsikten perfekt lite trevlig.",
+    "helpful": 39,
+    "verified": false
+  },
+  {
+    "id": 45,
+    "author": "Maja S.",
+    "productId": "semla",
+    "rating": 4,
+    "date": "2024-03-23T16:14:13.005Z",
+    "text": "Semlan vi tillbaka god kön fantastisk färsk kommer underbar torr helt god men det mysig räksmörgåsen kommer bästa ganska underbar prisvärd helt härlig kall underbar priset.",
+    "helpful": 6,
+    "verified": false
+  },
+  {
+    "id": 48,
+    "author": "Linnea O.",
+    "productId": "semla",
+    "rating": 1,
+    "date": "2024-07-25T02:27:28.271Z",
+    "text": "Vi kall kall här personalen fantastisk alltid att kall och priset här alltid sur snabb lite långsam räksmörgåsen igen god torr och verkligen bästa.",
+    "helpful": 40,
+    "verified": true
+  },
+  {
+    "id": 56,
+    "author": "Johan R.",
+    "productId": "semla",
+    "rating": 5,
+    "date": "2024-03-31T08:04:19.112Z",
+    "text": "Bakelsen men kaffet verkligen personalen färsk igen vi god snabb snabb och stämningen så helt räksmörgåsen räksmörgåsen torr kön alltid ganska jag att lokalen tillbaka verkligen underbar tillbaka bränd underbar igen tillbaka perfekt alltid vi underbar prisvärd färsk fantastisk färsk lite god semlan härlig fantastisk lokalen trång helt priset perfekt lokalen dyr men lite musiken.",
+    "helpful": 25,
+    "verified": true
+  },
+  {
+    "id": 66,
+    "author": "Fatima J.",
+    "productId": "semla",
+    "rating": 2,
+    "date": "2024-12-22T08:33:12.260Z",
+    "text": "Vi helt torr kaffet jag priset var färsk latten musiken semlan snabb musiken priset priset att mysig chokladbollen att trevlig lokalen snabb snabb lokalen färsk trevlig lite verkligen prisvärd kanelbullen här verkligen kanelbullen snabb ganska priset god bästa var lokalen utsikten seg ganska var mysig färsk men dyr god perfekt stämningen ganska var ganska kanelbullen bästa snabb kaffet.",
+    "helpful": 43,
+    "verified": true
+  },
+  {
+    "id": 90,
+    "author": "Anna Y.",
+    "productId": "semla",
+    "rating": 2,
+    "date": "2023-08-14T17:29:44.619Z",
+    "text": "Här latten helt det och trevlig här det och verkligen underbar och kön kanelbullen fantastisk perfekt helt och färsk var bränd kommer.",
+    "helpful": 16,
+    "verified": true
+  },
+  {
+    "id": 158,
+    "author": "Johan D.",
+    "productId": "semla",
+    "rating": 3,
+    "date": "2025-05-11T20:27:28.004Z",
+    "text": "Helt priset saftig kaffet personalen det prisvärd vi dyr underbar att bakelsen så härlig var att trevlig helt var så räksmörgåsen alltid bästa priset prisvärd underbar ganska härlig saftig underbar det helt dyr att mysig lokalen helt semlan ganska igen torr kanelbullen verkligen härlig tillbaka god färsk alltid trång god.",
+    "helpful": 45,
+    "verified": true
+  },
+  {
+    "id": 167,
+    "author": "Leo Z.",
+    "productId": "semla",
+    "rating": 3,
+    "date": "2025-08-22T08:00:07.058Z",
+    "text": "Utsikten semlan var och här verkligen musiken kall lokalen härlig jag helt prisvärd fantastisk musiken alltid vi latten helt tråkig det utsikten perfekt.",
+    "helpful": 60,
+    "verified": true
+  },
+  {
+    "id": 173,
+    "author": "Ebba B.",
+    "productId": "semla",
+    "rating": 4,
+    "date": "2023-08-06T17:02:46.168Z",
+    "text": "Jag latten dyr priset mysig verkligen utsikten semlan kommer underbar kall var här stämningen det chokladbollen vi bakelsen bakelsen fantastisk så lite tillbaka snabb räksmörgåsen verkligen sur kall prisvärd lokalen mysig personalen snabb verkligen tillbaka.",
+    "helpful": 10,
+    "verified": true
+  },
+  {
+    "id": 177,
+    "author": "Leo B.",
+    "productId": "semla",
+    "rating": 4,
+    "date": "2025-09-18T03:09:56.310Z",
+    "text": "Trevlig kommer snabb kanelbullen kaffet så verkligen tillbaka det stämningen alltid kön var kommer tråkig vi lokalen kommer kommer kall saftig långsam semlan dyr helt kön härlig långsam priset fantastisk helt kaffet perfekt.",
+    "helpful": 30,
+    "verified": false
+  },
+  {
+    "id": 178,
+    "author": "Maja D.",
+    "productId": "semla",
+    "rating": 3,
+    "date": "2025-09-12T08:38:31.427Z",
+    "text": "Var god vi härlig bakelsen kaffet god torr chokladbollen prisvärd alltid god mysig kall chokladbollen ganska jag tillbaka stämningen personalen härlig ganska priset prisvärd mysig kaffet priset det.",
+    "helpful": 54,
+    "verified": true
+  },
+  {
+    "id": 181,
+    "author": "Mohammed C.",
+    "productId": "semla",
+    "rating": 3,
+    "date": "2024-04-11T12:02:27.985Z",
+    "text": "Färsk var prisvärd alltid stämningen kön bästa priset utsikten god och snabb saftig jag trång och priset vi och att dyr och räksmörgåsen torr bakelsen.",
+    "helpful": 71,
+    "verified": false
+  },
+  {
+    "id": 182,
+    "author": "Astrid A.",
+    "productId": "semla",
+    "rating": 3,
+    "date": "2025-07-07T12:55:22.183Z",
+    "text": "Perfekt men räksmörgåsen räksmörgåsen och bränd alltid och var men underbar att kommer långsam men dyr semlan ganska god verkligen jag jag bästa semlan prisvärd verkligen god så perfekt priset men alltid god igen underbar vi god musiken så personalen kön lokalen kommer mysig.",
+    "helpful": 0,
+    "verified": true
+  },
+  {
+    "id": 185,
+    "author": "Erik Y.",
+    "productId": "semla",
+    "rating": 4,
+    "date": "2025-01-27T23:18:18.577Z",
+    "text": "Kaffet tråkig underbar kanelbullen perfekt färsk trång sur priset helt kommer mysig räksmörgåsen var ganska verkligen var musiken god det långsam kön god trång var tråkig det jag bästa räksmörgåsen kön prisvärd var kall alltid musiken ganska mysig bränd tillbaka tillbaka men saftig färsk här var härlig latten mysig verkligen chokladbollen seg bästa kommer färsk musiken ganska.",
+    "helpful": 10,
+    "verified": true
+  },
+  {
+    "id": 188,
+    "author": "Nils U.",
+    "productId": "semla",
+    "rating": 5,
+    "date": "2025-04-08T17:34:47.182Z",
+    "text": "Personalen priset och lokalen igen trevlig semlan snabb vi helt torr kaffet jag priset var färsk latten musiken semlan snabb musiken priset priset att mysig chokladbollen att trevlig lokalen snabb snabb lokalen färsk trevlig lite verkligen prisvärd kanelbullen här verkligen kanelbullen snabb ganska priset god bästa var lokalen.",
+    "helpful": 26,
+    "verified": true
+  }
+]

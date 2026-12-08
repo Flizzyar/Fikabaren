@@ -1,17 +1,21 @@
 import { useState } from 'react'
-import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import Icon from './Icon'
 
 export default function Header() {
     const [open, setOpen] = useState(false)
     const { count } = useCart()
-    const navigate = useNavigate()
 
     return (
-        <div className="header">
+        <header className="header">
             <div className="header-inner">
-                <div className="logo" onClick={() => navigate('/')}>
+                <Link
+                    to="/"
+                    className="logo"
+                    aria-label="Fikabaren – gå till startsidan"
+                    onClick={() => setOpen(false)}
+                >
                     <img
                         src="/images/logo.png"
                         alt="Fikabaren"
@@ -19,9 +23,13 @@ export default function Header() {
                         height="480"
                         loading="eager"
                     />
-                </div>
+                </Link>
 
-                <div className={`nav ${open ? 'nav-open' : ''}`}>
+                <nav
+                    id="main-navigation"
+                    className={`nav ${open ? 'nav-open' : ''}`}
+                    aria-label="Huvudmeny"
+                >
                     <NavLink to="/" end onClick={() => setOpen(false)}>
                         Hem
                     </NavLink>
@@ -34,23 +42,38 @@ export default function Header() {
                     <NavLink to="/kontakt" onClick={() => setOpen(false)}>
                         Kontakt
                     </NavLink>
-                </div>
+                </nav>
 
                 <div className="header-actions">
-                    <Link to="/varukorg" className="cart-link">
+                    <Link
+                        to="/varukorg"
+                        className="cart-link"
+                        aria-label={`Varukorg, ${count} produkter`}
+                    >
                         <Icon name="ShoppingBag" size={22} />
                         {count > 0 && (
-                            <span className="cart-count">{count}</span>
+                            <span className="cart-count" aria-hidden="true">
+                                {count}
+                            </span>
                         )}
                     </Link>
+
                     <button
+                        type="button"
                         className="menu-toggle"
-                        onClick={() => setOpen(!open)}
+                        aria-label={open ? 'Stäng menyn' : 'Öppna menyn'}
+                        aria-expanded={open}
+                        aria-controls="main-navigation"
+                        onClick={() => setOpen((prev) => !prev)}
                     >
-                        <Icon name={open ? 'X' : 'Menu'} size={24} />
+                        <Icon
+                            name={open ? 'X' : 'Menu'}
+                            size={24}
+                            aria-hidden="true"
+                        />
                     </button>
                 </div>
             </div>
-        </div>
+        </header>
     )
 }

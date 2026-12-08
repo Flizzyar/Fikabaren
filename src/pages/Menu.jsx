@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import ProductCard from '../components/ProductCard'
 import products, { categories } from '../data/products'
 
@@ -13,76 +13,96 @@ export default function Menu() {
         return () => clearTimeout(timeout)
     }, [input])
 
-    let filtered = products.filter(
-        (p) =>
-            (category === 'alla' || p.category === category) &&
-            (p.name.toLowerCase().includes(query.toLowerCase()) ||
-                p.description.toLowerCase().includes(query.toLowerCase()))
-    )
-
-    if (sort === 'price-asc') {
-        filtered = [...filtered].sort((a, b) => a.price - b.price)
-    }
-
-    if (sort === 'price-desc') {
-        filtered = [...filtered].sort((a, b) => b.price - a.price)
-    }
-
-    if (sort === 'popular') {
-        filtered = [...filtered].sort(
-            (a, b) => Number(b.popular) - Number(a.popular)
+    const { filtered, grouped } = useMemo(() => {
+        let result = products.filter(
+            (p) =>
+                (category === 'alla' || p.category === category) &&
+                (p.name.toLowerCase().includes(query.toLowerCase()) ||
+                    p.description.toLowerCase().includes(query.toLowerCase()))
         )
-    }
 
-    const grouped = filtered.reduce((groups, product) => {
-        if (!groups[product.category]) {
-            groups[product.category] = []
+        if (sort === 'price-asc') {
+            result = [...result].sort((a, b) => a.price - b.price)
         }
-        groups[product.category].push(product)
-        return groups
-    }, {})
+
+        if (sort === 'price-desc') {
+            result = [...result].sort((a, b) => b.price - a.price)
+        }
+
+        if (sort === 'popular') {
+            result = [...result].sort(
+                (a, b) => Number(b.popular) - Number(a.popular)
+            )
+        }
+
+        const groups = result.reduce((groups, product) => {
+            if (!groups[product.category]) {
+                groups[product.category] = []
+            }
+            groups[product.category].push(product)
+            return groups
+        }, {})
+
+        return { filtered: result, grouped: groups }
+    }, [query, category, sort])
 
     return (
         <div className="page">
-            <div className="page-title">Vår meny</div>
+            <h1 className="page-title">Vår meny</h1>
+
             <p className="muted">
                 Allt bakas på plats varje morgon. Fråga personalen om
                 allergener.
             </p>
 
             <div className="filters">
+                <label className="sr-only" htmlFor="menu-search">
+                    Sök bland bakverk och drycker
+                </label>
                 <input
+                    id="menu-search"
                     className="search"
+                    type="search"
                     placeholder="Sök bland bakverk och drycker..."
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                 />
-                <select value={sort} onChange={(e) => setSort(e.target.value)}>
+
+                <label className="sr-only" htmlFor="menu-sort">
+                    Sortera produkter
+                </label>
+                <select
+                    id="menu-sort"
+                    value={sort}
+                    onChange={(e) => setSort(e.target.value)}
+                >
                     <option value="popular">Populärast</option>
                     <option value="price-asc">Pris: lägst först</option>
                     <option value="price-desc">Pris: högst först</option>
                 </select>
             </div>
 
-            <div className="chips">
+            <div className="chips" aria-label="Filtrera efter kategori">
                 {['alla', ...Object.keys(categories)].map((c) => (
-                    <div
+                    <button
                         key={c}
+                        type="button"
                         className={`chip ${category === c ? 'chip-active' : ''}`}
                         onClick={() => setCategory(c)}
+                        aria-pressed={category === c}
                     >
                         {c === 'alla' ? 'Alla' : categories[c]}
-                    </div>
+                    </button>
                 ))}
             </div>
 
             {filtered.length === 0 && (
-                <p>Inga produkter matchade din sökning.</p>
+                <p role="status">Inga produkter matchade din sökning.</p>
             )}
 
             {Object.keys(grouped).map((cat) => (
-                <div key={cat} className="menu-group">
-                    <h4>{categories[cat]}</h4>
+                <section key={cat} className="menu-group">
+                    <h2>{categories[cat]}</h2>
                     <div className="grid">
                         {grouped[cat].map((p, index) => (
                             <ProductCard
@@ -92,7 +112,7 @@ export default function Menu() {
                             />
                         ))}
                     </div>
-                </div>
+                </section>
             ))}
         </div>
     )
