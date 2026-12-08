@@ -5,20 +5,24 @@ export default function Hero() {
 
     return (
         <div className="hero">
-            <img
-                src="/images/hero.webp"
-                alt=""
-                className="hero-image"
-                width="2559"
-                height="1564"
-                loading="eager"
-                fetchPriority="high"
-            />
+            <picture>
+                <source
+                    media="(max-width: 800px)"
+                    srcSet="/images/hero-mobile.webp"
+                />
+                <img
+                    src="/images/hero.webp"
+                    alt=""
+                    className="hero-image"
+                    width="2559"
+                    height="1564"
+                    loading="eager"
+                    fetchPriority="high"
+                />
+            </picture>
 
             <div className="hero-overlay">
-                <div className="hero-title animate__animated animate__fadeInUp">
-                    Välkommen till Fikabaren
-                </div>
+                <div className="hero-title">Välkommen till Fikabaren</div>
                 <p className="hero-text">
                     Nybakat, nybryggt och alltid lika mysigt. Slå dig ner för en
                     riktig svensk fika.
