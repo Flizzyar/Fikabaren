@@ -212,3 +212,36 @@ Inga mätvärden eller verifierade förbättringar finns ännu för detta områd
 ### Slutsats
 
 Detta område återstår att färdigställa. Cache-headers, komprimering och eventuell CDN-användning behöver undersökas och testas innan några resultat kan redovisas.
+
+---
+
+## 7. Sidladdning och mobil layout
+
+**PR:** [#35 – feat: improve accessibility](https://github.com/Flizzyar/Fikabaren/pull/37)
+
+### Problem
+
+Den synliga laddningstexten under navbaren gav ett ojämnt första intryck, och navbarens placering ändrades när sidinnehållet visades. På mobil behövde även hero-innehållet och navigationsmenyn justeras.
+
+### Åtgärd
+
+- Behöll lazy loading för sidkomponenterna och ersatte laddningstexten med en yta som reserverar höjd medan sidan laddas.
+- Centrerade desktopnavigationen och anpassade mobilheadern separat.
+- Minskade promo-bannerens reserverade höjd.
+- Flyttade herotexten och knappen uppåt på mobil.
+- Gjorde mobilmenyn lika bred som skärmen.
+- Tog bort hela `animate.css`-importen och ersatte den med CSS för de två animationer som används.
+- Lade till hög prioritet på preload av desktop- och mobilversionen av hero-bilden.
+
+### Teknisk motivering
+
+Lazy loading begränsar JavaScript som laddas vid första sidvisningen. En reserverad fallback-yta minskar risken för att sidans layout flyttas under navigering. En smalare animationsimplementation minskar oanvänd CSS och hög prioritet hjälper webbläsaren att hämta hero-bilden tidigare.
+
+### Resultat
+
+- Produktionsbyggets storlek och Lighthouse-resultat har inte verifierats för denna PR.
+- Lighthouse-körningen mot `localhost:5173` använde Vites utvecklingsserver och ska inte användas som produktionsmätning.
+
+### Slutsats
+
+Ändringarna förbättrar laddnings- och layoutbeteendet enligt kodändringarna. Effekten på produktionsprestandan behöver verifieras med ett produktionsbygge och en ny Lighthouse-körning.
