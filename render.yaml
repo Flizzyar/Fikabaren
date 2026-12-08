@@ -9,7 +9,25 @@ services:
         source: /*
         destination: /index.html
     headers:
-      - path: /*
+      - path: /
+        name: Cache-Control
+        value: no-cache
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache
+      - path: /meny
+        name: Cache-Control
+        value: no-cache
+      - path: /meny/*
+        name: Cache-Control
+        value: no-cache
+      - path: /om-oss
+        name: Cache-Control
+        value: no-cache
+      - path: /kontakt
+        name: Cache-Control
+        value: no-cache
+      - path: /varukorg
         name: Cache-Control
         value: no-cache
       - path: /assets/*
