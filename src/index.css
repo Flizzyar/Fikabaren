@@ -885,6 +885,7 @@ textarea {
     .header-inner {
         display: flex;
         justify-content: space-between;
+        position: relative;
     }
 
     .promo-container {
@@ -918,8 +919,11 @@ textarea {
         display: none;
         position: absolute;
         top: 100%;
-        left: 0;
-        right: 0;
+        left: 50%;
+        right: auto;
+        width: 100vw;
+        max-width: 100vw;
+        transform: translateX(-50%);
         flex-direction: column;
         gap: 0;
         background: var(--white);
