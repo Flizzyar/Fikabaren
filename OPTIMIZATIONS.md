@@ -187,7 +187,7 @@ Tillgänglighetsförbättringarna gjorde webbplatsen lättare att navigera med t
 
 ## 6. HTTP-cache, komprimering och CDN
 
-**PR:** #XX – Cache-policy med Cache-Control
+**PR:** [#38 – Cache-policy med Cache-Control](https://github.com/Flizzyar/Fikabaren/pull/38)
 
 ### Problem
 
