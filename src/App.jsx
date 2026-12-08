@@ -28,8 +28,8 @@ export default function App() {
             <main className="content">
                 <Suspense
                     fallback={
-                        <div className="loading" role="status">
-                            Laddar sida...
+                        <div className="route-loading" role="status" aria-busy="true">
+                            <span className="sr-only">Laddar sida...</span>
                         </div>
                     }
                 >

@@ -229,3 +229,29 @@ Effekten på återbesök (varm cache) redovisas i `reports/comparison/results.md
 ### Slutsats
 
 Cache-policyn uppfyller kravet: HTML uppdateras direkt efter en deploy medan hashade JS/CSS-filer cachas i ett år och bilder i ett dygn. Den viktigaste lärdomen var att verifiera konfigurationen med riktiga anrop, eftersom Render inte prioriterar överlappande regler och felet inte syntes i dashboarden.
+
+## 7. Sidladdning och mobil layout
+
+**PR:** [#35 – feat: improve accessibility](https://github.com/Flizzyar/Fikabaren/pull/37)
+
+### Problem
+
+Den synliga laddningstexten under navbaren gav ett ojämnt första intryck, och navbarens placering ändrades när sidinnehållet visades. På mobil behövde även hero-innehållet och navigationsmenyn justeras.
+
+### Åtgärd
+
+- Behöll lazy loading för sidkomponenterna och ersatte laddningstexten med en yta som reserverar höjd medan sidan laddas.
+- Centrerade desktopnavigationen och anpassade mobilheadern separat.
+- Minskade promo-bannerens reserverade höjd.
+- Flyttade herotexten och knappen uppåt på mobil.
+- Gjorde mobilmenyn lika bred som skärmen.
+- Tog bort hela `animate.css`-importen och ersatte den med CSS för de två animationer som används.
+- Lade till hög prioritet på preload av desktop- och mobilversionen av hero-bilden.
+
+### Teknisk motivering
+
+Lazy loading begränsar JavaScript som laddas vid första sidvisningen. En reserverad fallback-yta minskar risken för att sidans layout flyttas under navigering. En smalare animationsimplementation minskar oanvänd CSS och hög prioritet hjälper webbläsaren att hämta hero-bilden tidigare.
+
+### Slutsats
+
+Ändringarna förbättrar laddnings- och layoutbeteendet enligt kodändringarna.
