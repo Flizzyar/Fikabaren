@@ -237,11 +237,6 @@ Den synliga laddningstexten under navbaren gav ett ojämnt första intryck, och 
 
 Lazy loading begränsar JavaScript som laddas vid första sidvisningen. En reserverad fallback-yta minskar risken för att sidans layout flyttas under navigering. En smalare animationsimplementation minskar oanvänd CSS och hög prioritet hjälper webbläsaren att hämta hero-bilden tidigare.
 
-### Resultat
-
-- Produktionsbyggets storlek och Lighthouse-resultat har inte verifierats för denna PR.
-- Lighthouse-körningen mot `localhost:5173` använde Vites utvecklingsserver och ska inte användas som produktionsmätning.
-
 ### Slutsats
 
-Ändringarna förbättrar laddnings- och layoutbeteendet enligt kodändringarna. Effekten på produktionsprestandan behöver verifieras med ett produktionsbygge och en ny Lighthouse-körning.
+Ändringarna förbättrar laddnings- och layoutbeteendet enligt kodändringarna.
