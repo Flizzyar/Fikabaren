@@ -1,0 +1,64 @@
+name: Monitoring
+
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: monitoring
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Hämta historiken
+        uses: actions/checkout@v5
+        with:
+          ref: monitoring-data
+
+      - name: Kontrollera sidorna
+        run: |
+          mkdir -p uptime
+          FILE=uptime/uptime.csv
+
+          # Första gången: skapa filen med kolumnnamn
+          if [ ! -f "$FILE" ]; then
+            echo "tid,adress,status,ttfb_s,total_s" > "$FILE"
+          fi
+
+          TID=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+
+          # Anropa varje adress och spara en rad per adress
+          for ADRESS in \
+            https://fikabaren-baseline-qv1z.onrender.com/ \
+            https://fikabaren-baseline-qv1z.onrender.com/meny \
+            https://fikabaren-baseline-qv1z.onrender.com/om-oss \
+            https://fikabaren-prod-mwsq.onrender.com/ \
+            https://fikabaren-prod-mwsq.onrender.com/meny \
+            https://fikabaren-prod-mwsq.onrender.com/om-oss
+          do
+            SVAR=$(curl -s -o /dev/null --max-time 30 -w "%{http_code},%{time_starttransfer},%{time_total}" "$ADRESS" || true)
+            echo "$TID,$ADRESS,$SVAR" >> "$FILE"
+          done
+
+          tail -n 6 "$FILE"
+
+      - name: Spara historiken
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add uptime/uptime.csv
+          git commit -m "monitoring: check $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
+
+      - name: Larma om någon sida inte svarar
+        run: |
+          if tail -n 6 uptime/uptime.csv | grep -v ",200,"; then
+            echo "Minst en sida svarade inte med 200"
+            exit 1
+          fi

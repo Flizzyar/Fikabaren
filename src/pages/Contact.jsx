@@ -12,35 +12,57 @@ export default function Contact() {
     const update = (field) => (e) =>
         setForm({ ...form, [field]: e.target.value })
 
+    const handleSubmit = (e) => {
+        e.preventDefault()
+        setSent(true)
+    }
+
     return (
         <div className="page">
-            <div className="page-title">Kontakta oss</div>
+            <h1 className="page-title">Kontakta oss</h1>
+
             <div className="contact">
-                <div>
+                <section>
                     <p>
                         Vill du beställa tårta, boka lokalen eller bara säga
                         hej? Fyll i formuläret så svarar vi inom ett dygn.
                     </p>
+
                     {sent ? (
-                        <div className="success">
+                        <p className="success" role="status">
                             Tack för ditt meddelande, {form.name}! Vi återkommer
                             snart.
-                        </div>
+                        </p>
                     ) : (
-                        <div className="form">
+                        <form className="form" onSubmit={handleSubmit}>
+                            <label htmlFor="contact-name">Namn</label>
                             <input
-                                id="field"
+                                id="contact-name"
+                                name="name"
+                                type="text"
+                                autoComplete="name"
                                 placeholder="Namn"
                                 value={form.name}
                                 onChange={update('name')}
+                                required
                             />
+
+                            <label htmlFor="contact-email">E-post</label>
                             <input
-                                id="field"
+                                id="contact-email"
+                                name="email"
+                                type="email"
+                                autoComplete="email"
                                 placeholder="E-post"
                                 value={form.email}
                                 onChange={update('email')}
+                                required
                             />
+
+                            <label htmlFor="contact-subject">Ämne</label>
                             <select
+                                id="contact-subject"
+                                name="subject"
                                 value={form.subject}
                                 onChange={update('subject')}
                             >
@@ -50,24 +72,26 @@ export default function Contact() {
                                 <option value="bokning">Boka lokalen</option>
                                 <option value="ovrigt">Övrigt</option>
                             </select>
+
+                            <label htmlFor="contact-message">Meddelande</label>
                             <textarea
+                                id="contact-message"
+                                name="message"
                                 placeholder="Meddelande"
                                 rows={6}
                                 value={form.message}
                                 onChange={update('message')}
+                                required
                             />
-                            <div
-                                className="btn btn-primary"
-                                onClick={() =>
-                                    form.name && form.email && setSent(true)
-                                }
-                            >
+
+                            <button type="submit" className="btn btn-primary">
                                 Skicka
-                            </div>
-                        </div>
+                            </button>
+                        </form>
                     )}
-                </div>
-                <div>
+                </section>
+
+                <section aria-label="Kontaktuppgifter">
                     <p>
                         <b>Adress:</b> Kanelgatan 12, 123 45 Bullerby
                     </p>
@@ -77,13 +101,14 @@ export default function Contact() {
                     <p>
                         <b>E-post:</b> hej@fikabaren.se
                     </p>
+
                     <iframe
                         className="map"
                         src="https://www.google.com/maps?q=Stortorget%20Stockholm&output=embed"
                         title="Karta som visar Stortorget i Stockholm"
-                        loading="eager"
+                        loading="lazy"
                     />
-                </div>
+                </section>
             </div>
         </div>
     )

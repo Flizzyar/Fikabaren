@@ -1,0 +1,82 @@
+name: Lighthouse CI
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 6 * * *'
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lighthouse
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Vänta på att Render har deployat
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        run: |
+          COMMIT_TID=$(git log -1 --format=%ct)
+          for i in $(seq 1 40); do
+            SENAST=$(curl -sI https://fikabaren-prod-mwsq.onrender.com/ | grep -i '^last-modified:' | cut -d' ' -f2- | tr -d '\r')
+            SENAST_TID=$(date -d "${SENAST:-1970-01-01}" +%s)
+            echo "Försök $i: sajten senast ändrad $SENAST"
+            if [ "$SENAST_TID" -ge "$COMMIT_TID" ]; then
+              echo "Den nya versionen är ute!"
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "Render blev inte klar inom 20 minuter"
+          exit 1
+
+      - name: Kör Lighthouse CI
+        run: npx --yes @lhci/cli@0.15.1 autorun
+
+      - name: Sammanfattning
+        if: always()
+        run: |
+          echo "## Lighthouse (prod)" >> $GITHUB_STEP_SUMMARY
+          echo "| Sida | Performance | Accessibility |" >> $GITHUB_STEP_SUMMARY
+          echo "| --- | --- | --- |" >> $GITHUB_STEP_SUMMARY
+          jq -r '.[] | select(.isRepresentativeRun) | "| \(.url) | \(.summary.performance * 100 | round) | \(.summary.accessibility * 100 | round) |"' lighthouse-results/manifest.json >> $GITHUB_STEP_SUMMARY
+
+      - name: Spara rapporter
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-rapporter
+          path: lighthouse-results/
+
+      - name: Hämta historik-branchen
+        uses: actions/checkout@v5
+        with:
+          ref: monitoring-data
+          path: historik
+
+      - name: Spara historik
+        run: |
+          TID=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          FIL=historik/lighthouse/lighthouse.csv
+          mkdir -p historik/lighthouse
+          if [ ! -f "$FIL" ]; then
+            echo "tid,händelse,commit,sida,performance,accessibility" > "$FIL"
+          fi
+          jq -r --arg tid "$TID" --arg h "${{ github.event_name }}" --arg c "${GITHUB_SHA::7}" '.[] | select(.isRepresentativeRun) | "\($tid),\($h),\($c),\(.url),\(.summary.performance * 100 | round),\(.summary.accessibility * 100 | round)"' lighthouse-results/manifest.json >> "$FIL"
+          cd historik
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lighthouse/lighthouse.csv
+          git commit -m "Lighthouse $TID"
+          git pull --rebase
+          git push

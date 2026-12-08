@@ -1,13 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&display=block');
-
 :root {
     --brown: #6b4226;
-    --brown-light: #c7a17a;
+    --brown-light: #80552f;
     --cream: #f8f1e7;
     --beige: #efe3d0;
     --text: #4a3b30;
-    --muted: #b4a594;
-    --accent: #e8a87c;
+    --muted: #75685b;
+    --accent: #8a4f27;
     --white: #fffdf9;
 }
 
@@ -15,8 +13,16 @@
     box-sizing: border-box;
 }
 
-*:focus {
-    outline: none;
+/* Tydlig fokusmarkering för tangentbordsanvändare */
+*:focus-visible {
+    outline: 3px solid var(--brown);
+    outline-offset: 3px;
+}
+
+.footer a:focus-visible {
+    outline: 3px solid var(--white);
+    outline-offset: 4px;
+    border-radius: 4px;
 }
 
 html,
@@ -26,7 +32,7 @@ body {
 }
 
 body {
-    font-family: 'Lato', 'Open Sans', sans-serif;
+    font-family: 'Lato', sans-serif;
     background: var(--cream);
     color: var(--text);
     line-height: 1.6;
@@ -38,9 +44,11 @@ a {
     text-decoration: none;
 }
 
+a:hover {
+    text-decoration: underline;
+}
+
 h3,
-h4,
-h5,
 .page-title,
 .card-title,
 .footer-title {
@@ -53,14 +61,16 @@ h3 {
     margin: 0 0 0.5rem;
 }
 
-h4 {
-    font-size: 1.5rem;
-    margin: 2rem 0 1rem;
+.section h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 2rem;
 }
 
-h5 {
-    font-size: 1.6rem;
-    margin: 2rem 0 1rem;
+.menu-group h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.5rem;
 }
 
 .muted {
@@ -69,6 +79,19 @@ h5 {
 
 .small {
     font-size: 0.85rem;
+}
+
+/* Dold etikett som fortfarande är tillgänglig för hjälpmedel */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 /* ---------- Header ---------- */
@@ -134,7 +157,7 @@ h5 {
     top: -8px;
     right: -10px;
     background: var(--accent);
-    color: white;
+    color: var(--white);
     font-size: 0.7rem;
     border-radius: 999px;
     padding: 0 6px;
@@ -151,18 +174,43 @@ h5 {
 /* ---------- Promo ---------- */
 .promo {
     background: var(--accent);
-    color: white;
-    text-align: center;
-    padding: 0.9rem 2.5rem;
-    font-size: 0.95rem;
-    position: relative;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.promo p {
+    margin: 0;
 }
 
 .promo-close {
-    position: absolute;
-    right: 1rem;
-    top: 0.8rem;
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    color: inherit;
+    font: inherit;
+    font-size: 20px;
     cursor: pointer;
+    padding: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.promo-close:hover {
+    opacity: 0.75;
+}
+
+.promo-close:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.promo-container {
+    min-height: 53px;
 }
 
 /* ---------- Hero ---------- */
@@ -186,6 +234,13 @@ h5 {
     z-index: 0;
 }
 
+.hero picture {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
 .hero-overlay {
     position: relative;
     z-index: 1;
@@ -195,15 +250,24 @@ h5 {
 
 .hero-title {
     font-family: 'Pacifico', cursive;
+    font-weight: 400;
     font-size: clamp(2.5rem, 7vw, 5rem);
     color: var(--white);
     line-height: 1.2;
+    margin: 0 0 0.5rem;
 }
 
 .hero-text {
-    color: #d9c7b0;
+    color: #fffdf9;
     font-size: 1.2rem;
     margin-bottom: 2rem;
+}
+
+.hero .btn-primary {
+    background: var(--cream);
+    color: var(--brown);
+    border: 2px solid var(--cream);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 
 /* ---------- Buttons ---------- */
@@ -217,6 +281,7 @@ h5 {
     font-weight: 700;
     user-select: none;
     transition: transform 0.15s;
+    border: none;
 }
 
 .btn:hover {
@@ -224,14 +289,15 @@ h5 {
 }
 
 .btn-primary {
-    background: var(--accent);
-    color: white;
+    background: #ffffff;
+    color: var(--brown);
+    border: 2px solid #ffffff;
 }
 
 .btn-small {
     padding: 0.4rem 1.2rem;
-    background: var(--brown-light);
-    color: white;
+    background: var(--brown);
+    color: var(--white);
 }
 
 .btn-icon {
@@ -241,6 +307,7 @@ h5 {
     justify-content: center;
     background: var(--beige);
     color: var(--brown);
+    border: none;
 }
 
 /* ---------- Layout ---------- */
@@ -260,6 +327,7 @@ h5 {
 .page-title {
     font-size: 2.6rem;
     font-weight: 700;
+    margin: 0;
 }
 
 .intro {
@@ -400,15 +468,47 @@ h5 {
     margin-bottom: 4rem;
 }
 
-.newsletter h4 {
-    margin-top: 0;
+.newsletter h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--brown);
+    font-size: 1.6rem;
+    margin: 0 0 1.5rem;
 }
 
 .newsletter-form {
     display: flex;
-    gap: 0.75rem;
-    justify-content: center;
     flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 0.75rem;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.newsletter-form label {
+    display: block;
+    width: 100%;
+    text-align: left;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.newsletter-form input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    min-height: 48px;
+}
+
+.newsletter-form .btn {
+    min-height: 48px;
+    justify-content: center;
+}
+
+.newsletter [role='status'] {
+    color: #315b2c;
+    font-weight: 700;
+    margin: 1rem 0 0;
 }
 
 input,
@@ -416,7 +516,7 @@ select,
 textarea {
     font: inherit;
     padding: 0.75rem 1rem;
-    border: 1px solid var(--beige);
+    border: 1px solid var(--brown-light);
     border-radius: 10px;
     background: var(--white);
     color: var(--text);
@@ -424,7 +524,8 @@ textarea {
 }
 
 ::placeholder {
-    color: #d3c6b6;
+    color: #75685b;
+    opacity: 1;
 }
 
 /* ---------- Menu ---------- */
@@ -449,13 +550,14 @@ textarea {
     padding: 0.4rem 1rem;
     border-radius: 999px;
     background: var(--white);
-    color: var(--muted);
+    color: var(--text);
     cursor: pointer;
     font-size: 0.9rem;
+    border: none;
 }
 
 .chip-active {
-    background: var(--brown-light);
+    background: var(--brown);
     color: var(--white);
 }
 
@@ -483,6 +585,12 @@ textarea {
 
 .product-desc {
     font-size: 1.1rem;
+}
+
+.product-info .btn-primary {
+    background: var(--brown);
+    color: var(--white);
+    border: 2px solid var(--brown);
 }
 
 .allergens {
@@ -535,8 +643,13 @@ textarea {
 }
 
 .team-name {
+    font-size: 1rem;
     font-weight: 700;
-    margin-top: 0.75rem;
+    margin: 0.75rem 0 0;
+}
+
+.team-member .muted {
+    margin-top: 0.25rem;
 }
 
 /* ---------- Contact ---------- */
@@ -553,6 +666,12 @@ textarea {
     align-items: flex-start;
 }
 
+.form .btn-primary {
+    background: var(--brown);
+    color: var(--white);
+    border: 2px solid var(--brown);
+}
+
 .form input,
 .form select,
 .form textarea {
@@ -561,7 +680,7 @@ textarea {
 
 .success {
     background: #e3f1df;
-    color: #8fb886;
+    color: #315b2c;
     padding: 1rem 1.5rem;
     border-radius: 10px;
 }
@@ -602,20 +721,43 @@ textarea {
     font-weight: 700;
 }
 
+.remove {
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: var(--brown);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font: inherit;
+}
+
+.remove:hover {
+    opacity: 0.7;
+}
+
+.remove:focus-visible {
+    outline: 3px solid var(--brown);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
 .qty {
     display: flex;
     align-items: center;
     gap: 0.75rem;
 }
 
-.remove {
-    color: var(--muted);
-    cursor: pointer;
-}
-
 .cart-total {
     font-size: 1.2rem;
     margin-bottom: 1.5rem;
+}
+
+.cart-checkout {
+    background: var(--brown);
+    color: var(--white);
+    border-color: var(--brown);
 }
 
 /* ---------- Footer ---------- */
@@ -628,7 +770,7 @@ textarea {
 
 .footer .muted,
 .footer a {
-    color: #9c7a62;
+    color: #f0dfce;
 }
 
 .footer-title {
@@ -651,16 +793,16 @@ textarea {
 }
 
 .open {
-    color: #8fb886;
+    color: #c4e6b9;
 }
 
 .closed {
-    color: #d98880;
+    color: #ffc2b8;
 }
 
 .copyright {
     text-align: center;
-    color: #9c7a62;
+    color: #f0dfce;
     font-size: 0.8rem;
     margin-top: 2rem;
 }
@@ -691,6 +833,25 @@ textarea {
 
 /* ---------- Responsivt ---------- */
 @media (max-width: 800px) {
+    .promo {
+        justify-content: space-between;
+        gap: 8px;
+        padding: 10px 12px;
+        text-align: left;
+    }
+
+    .promo p {
+        flex: 1;
+        font-size: 13px;
+        line-height: 1.4;
+        text-align: center;
+    }
+
+    .promo-close {
+        padding: 8px;
+        font-size: 18px;
+    }
+
     .menu-toggle {
         display: flex;
     }
@@ -732,5 +893,57 @@ textarea {
 
     .hero {
         min-height: 70vh;
+    }
+
+    .hero-text {
+        font-size: 0.9rem;
+    }
+
+    .newsletter {
+        padding: 1.5rem 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .newsletter h2 {
+        font-size: 1.35rem;
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .newsletter-form .btn {
+        width: 100%;
+    }
+
+    .page-title {
+        font-size: 2.2rem;
+    }
+
+    .about-text {
+        font-size: 1rem;
+    }
+
+    .page h2 {
+        font-size: 1.5rem;
+    }
+
+    .team-name {
+        font-size: 0.9rem;
+    }
+
+    .team-member .muted {
+        font-size: 0.8rem;
+    }
+
+    .chart figcaption {
+        font-size: 0.85rem;
+    }
+
+    .charts figure.chart {
+        margin: 0 0 1.5rem;
+        padding: 0.75rem;
+        width: 100%;
     }
 }
