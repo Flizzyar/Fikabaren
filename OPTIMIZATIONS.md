@@ -187,33 +187,48 @@ Tillgänglighetsförbättringarna gjorde webbplatsen lättare att navigera med t
 
 ## 6. HTTP-cache, komprimering och CDN
 
-**Status:** Inte färdigställd.
+**PR:** [#38 – Cache-policy med Cache-Control](https://github.com/Flizzyar/Fikabaren/pull/38)
 
 ### Problem
 
-HTTP-cache, komprimering och CDN behöver undersökas och verifieras för att säkerställa att statiska resurser levereras så effektivt som möjligt.
+Baseline skickade `Cache-Control: no-store, no-cache, must-revalidate` och `Pragma: no-cache` för alla filer. Webbläsaren fick inte spara något, så varje besök laddade ner allt igen. Baseline-mätningen visade att varm cache inte gav någon förbättring: bara externa filer (Google Fonts, jQuery) hämtades från cache.
 
-### Planerad åtgärd
+### Åtgärd
 
-- Undersöka och konfigurera lämpliga `Cache-Control`-headers.
-- Kontrollera att HTML-filer uppdateras korrekt vid nya versioner.
-- Säkerställa att versionshanterade statiska resurser kan cachas effektivt.
-- Kontrollera om Brotli eller Gzip används för komprimering.
-- Undersöka hur CDN används och om det kan förbättra leveransen av statiska filer.
+Ny cache-policy, inställd i Render-dashboarden och dokumenterad i `render.yaml`:
+
+| Filer                                                                                   | Cache-Control                         | Varför                                                                               |
+| --------------------------------------------------------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------ |
+| HTML-sidor (`/`, `/meny`, `/meny/*`, `/om-oss`, `/kontakt`, `/varukorg`, `/index.html`) | `no-cache`                            | Får sparas men kontrolleras mot servern vid varje besök, så en ny deploy syns direkt |
+| `/assets/*` (JS, CSS)                                                                   | `public, max-age=31536000, immutable` | Filnamnen har hash (#34), så nytt innehåll får nytt namn och kan cachas i ett år     |
+| `/images/*`                                                                             | `public, max-age=86400`               | Bilderna i `public/` saknar hash, därför en kortare cache på ett dygn                |
+
+`Pragma` togs bort eftersom den är från HTTP/1.0 och inte behövs när `Cache-Control` finns.
+
+**Upptäckt under arbetet:** först användes `/*` för HTML tillsammans med `/assets/*` och `/images/*`. Kontroll med `curl -I` visade att Render väljer slumpmässigt mellan överlappande regler. Efter två deployer med samma inställningar fick olika filer olika headers. Därför listas HTML-sidorna separat så att varje fil matchar exakt en regel. Sidor som inte matchar någon regel får Renders standard `public, max-age=0, s-maxage=300`, som också kräver kontroll mot servern.
 
 ### Teknisk motivering
 
-HTTP-cache gör att webbläsaren kan återanvända resurser som redan har hämtats. Det minskar antalet nätverksförfrågningar och kan göra återbesök snabbare. Komprimering minskar mängden data som skickas över nätverket. Ett CDN kan leverera resurser från servrar som geografiskt ligger närmare användaren.
+`no-cache` betyder inte "spara inte" utan "kontrollera innan användning". Servern svarar då `304 Not Modified` om inget ändrats. `immutable` säger att filen aldrig ändras under sin livstid, så webbläsaren inte behöver kontrollera den alls. Det är säkert bara när filnamnet ändras med innehållet, vilket Vites hash ger.
+
+Komprimering och CDN behövde ingen konfiguration: Render levererar via Cloudflare som komprimerar med Brotli automatiskt.
 
 ### Resultat
 
-Inga mätvärden eller verifierade förbättringar finns ännu för detta område.
+Verifierat med `curl -I` efter deploy: alla 7 sidor, 2 assets och 20 bilder får rätt header, och resultatet var identiskt efter en extra deploy.
+
+Komprimering av huvud-JS (Brotli används, `Content-Encoding: br`):
+
+|                        | Okomprimerad | gzip     | Brotli   |
+| ---------------------- | ------------ | -------- | -------- |
+| Baseline `index.js`    | 4 959,2 kB   | 874,0 kB | 730,5 kB |
+| Prod `index-[hash].js` | 276,0 kB     | 87,5 kB  | 89,4 kB  |
+
+Effekten på återbesök (varm cache) redovisas i `reports/comparison/results.md`.
 
 ### Slutsats
 
-Detta område återstår att färdigställa. Cache-headers, komprimering och eventuell CDN-användning behöver undersökas och testas innan några resultat kan redovisas.
-
----
+Cache-policyn uppfyller kravet: HTML uppdateras direkt efter en deploy medan hashade JS/CSS-filer cachas i ett år och bilder i ett dygn. Den viktigaste lärdomen var att verifiera konfigurationen med riktiga anrop, eftersom Render inte prioriterar överlappande regler och felet inte syntes i dashboarden.
 
 ## 7. Sidladdning och mobil layout
 
