@@ -443,3 +443,9 @@ tid,adress,status,ttfb_s,total_s
 2026-12-31T07:45:20Z,https://fikabaren-prod-mwsq.onrender.com/,200,0.256713,0.256748
 2026-12-31T07:45:20Z,https://fikabaren-prod-mwsq.onrender.com/meny,200,0.290768,0.290803
 2026-12-31T07:45:20Z,https://fikabaren-prod-mwsq.onrender.com/om-oss,200,0.266211,0.266252
+2026-12-31T16:03:25Z,https://fikabaren-baseline-qv1z.onrender.com/,200,0.273213,0.273291
+2026-12-31T16:03:25Z,https://fikabaren-baseline-qv1z.onrender.com/meny,200,0.194290,0.194371
+2026-12-31T16:03:25Z,https://fikabaren-baseline-qv1z.onrender.com/om-oss,200,0.193997,0.194071
+2026-12-31T16:03:25Z,https://fikabaren-prod-mwsq.onrender.com/,200,0.189910,0.190528
+2026-12-31T16:03:25Z,https://fikabaren-prod-mwsq.onrender.com/meny,200,0.217313,0.217389
+2026-12-31T16:03:25Z,https://fikabaren-prod-mwsq.onrender.com/om-oss,200,0.195001,0.195078
